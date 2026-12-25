@@ -22,6 +22,26 @@
       color: var(--texte);
       line-height: 1.6;
       background: var(--blanc);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* MODE SOMBRE */
+    @media (prefers-color-scheme: dark) {
+      body { background: #0f172a; color: #e2e8f0; }
+      section { background: transparent; }
+      .carte, .confiance, .step, .faq-item, .payhip, .file-box {
+        background: #1e293b !important;
+        color: #e2e8f0;
+      }
+      .carte h3, .step h3, .faq-item h3, .payhip h3, .file-box strong { color: #f5c542 !important; }
+      .contact input, .contact textarea, .contact select {
+        background: #1e293b;
+        color: #e2e8f0;
+        border-color: #334155;
+      }
+      .note { color: #94a3b8; }
+      footer { background: #0b1a2e; }
+      header { background: #0b1a2e; }
     }
 
     /* BANDEAU DÉFILANT */
@@ -112,10 +132,10 @@
       border-radius: 8px;
       font-weight: bold;
       text-decoration: none;
-      transition: background 0.2s;
+      transition: background 0.2s, transform 0.2s;
       margin: 0.2rem;
     }
-    .btn:hover { background: #e0b030; }
+    .btn:hover { background: #e0b030; transform: translateY(-2px); }
     .btn-secondary {
       background: transparent;
       color: #fff;
@@ -125,6 +145,41 @@
 
     section { padding: 3rem 1.5rem; max-width: 950px; margin: 0 auto; }
     section h2 { color: var(--bleu); margin-bottom: 1.5rem; font-size: 1.6rem; text-align: center; }
+    @media (prefers-color-scheme: dark) {
+      section h2 { color: var(--jaune); }
+    }
+
+    /* ÉTAPES */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .step {
+      background: var(--gris);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border-top: 4px solid var(--jaune);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .step:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+    .step-num {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 0.8rem;
+      background: var(--bleu);
+      color: var(--jaune);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .step h3 { color: var(--bleu); font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .step p { font-size: 0.92rem; }
 
     .services {
       display: grid;
@@ -136,9 +191,9 @@
       padding: 1.2rem;
       border-radius: 10px;
       border-left: 4px solid var(--jaune);
-      transition: transform 0.15s;
+      transition: transform 0.15s, box-shadow 0.15s;
     }
-    .carte:hover { transform: translateY(-2px); }
+    .carte:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
     .carte h3 { color: var(--bleu); margin-bottom: 0.4rem; font-size: 1.05rem; }
     .carte .prix { font-weight: bold; color: var(--bleu-clair); }
     .carte p { font-size: 0.95rem; }
@@ -152,6 +207,24 @@
       margin: 1.5rem auto 0;
     }
     .confiance p { margin-bottom: 0.5rem; }
+    .lock { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; }
+
+    /* COMPTEURS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .stat {
+      background: var(--bleu);
+      color: #fff;
+      padding: 1.2rem;
+      border-radius: 12px;
+    }
+    .stat strong { display: block; font-size: 1.8rem; color: var(--jaune); }
+    .stat span { font-size: 0.85rem; }
 
     .contact { text-align: center; padding: 2rem 1.5rem; }
     .contact form {
@@ -184,6 +257,39 @@
     .contact button:hover { background: #e0b030; }
     .note { font-size: 0.85rem; color: #666; margin-top: 0.5rem; }
 
+    .faq-item {
+      background: var(--gris);
+      border-radius: 10px;
+      margin-bottom: 0.8rem;
+      padding: 1rem 1.2rem;
+      border-left: 4px solid var(--bleu-clair);
+    }
+    .faq-item h3 { color: var(--bleu); font-size: 1rem; margin-bottom: 0.3rem; }
+    .faq-item p { font-size: 0.93rem; }
+
+    /* TÉMOIGNAGES */
+    .temoignages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .temoignage {
+      background: var(--gris);
+      border-radius: 12px;
+      padding: 1.2rem;
+      border-left: 4px solid var(--jaune);
+      font-style: italic;
+    }
+    .temoignage .auteur {
+      margin-top: 0.6rem;
+      font-style: normal;
+      font-weight: bold;
+      color: var(--bleu-clair);
+      font-size: 0.9rem;
+    }
+    .temoignage .etoiles { color: var(--jaune); font-style: normal; }
+
     .payhip {
       background: var(--gris);
       border-radius: 12px;
@@ -213,6 +319,59 @@
       margin-top: 2rem;
     }
     footer a { color: var(--jaune); text-decoration: none; }
+
+    /* BOUTON WHATSAPP FLOTTANT */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #25D366;
+      color: #fff;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 200;
+      transition: transform 0.2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); }
+
+    /* BOUTON RETOUR EN HAUT */
+    .top-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--jaune);
+      color: var(--bleu);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 200;
+      transition: transform 0.2s;
+    }
+    .top-btn:hover { transform: scale(1.1); }
+
+    /* ANIMATIONS AU DÉFILEMENT */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -254,9 +413,12 @@
     <span>SOS Documents & Courriers</span>
   </a>
   <nav>
+    <a href="#etapes">Comment ça marche</a>
     <a href="#services">Services</a>
     <a href="#depot">Dépôt courrier</a>
     <a href="#contact">Contact</a>
+    <a href="#temoignages">Avis</a>
+    <a href="#faq">FAQ</a>
     <a href="#paiement">Paiement</a>
     <a href="#mentions">Mentions</a>
   </nav>
@@ -270,7 +432,29 @@
   <a class="btn btn-secondary" href="#depot">Déposer un courrier à vérifier</a>
 </section>
 
-<section id="services">
+<!-- COMMENT ÇA MARCHE -->
+<section id="etapes" class="reveal">
+  <h2>Comment ça marche ?</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Vous décrivez votre besoin</h3>
+      <p>Via le formulaire ou par email, en joignant votre document si besoin.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Devis gratuit et clair</h3>
+      <p>Je vous réponds avec un prix et un délai précis, sans engagement.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Paiement et réalisation</h3>
+      <p>Vous réglez par Payhip après accord, et je réalise votre document.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="reveal">
   <h2>Mes services</h2>
   <div class="services">
     <div class="carte">
@@ -299,14 +483,23 @@
       <p>Dossiers et documents professionnels sur mesure.</p>
     </div>
   </div>
+
   <div class="confiance">
+    <span class="lock">🔒</span>
     <p>✅ <strong>Devis toujours gratuit</strong> et sans engagement, avant tout travail.</p>
     <p>✅ Réponse claire avec <strong>prix et délai</strong>.</p>
     <p>✅ <strong>Confidentialité</strong> garantie de vos documents.</p>
   </div>
+
+  <!-- DÉLAIS + STATS -->
+  <div class="stats">
+    <div class="stat"><strong>24-48h</strong><span>Courriers simples</span></div>
+    <div class="stat"><strong>48-72h</strong><span>CV & lettres</span></div>
+    <div class="stat"><strong>Sur devis</strong><span>Dossiers complexes</span></div>
+  </div>
 </section>
 
-<section id="depot" class="contact">
+<section id="depot" class="contact reveal">
   <h2>Déposer un courrier à vérifier</h2>
   <p>Collez votre texte ci-dessous. Pour un document à joindre, utilisez l'email direct ci-dessous.</p>
 
@@ -317,6 +510,7 @@
 
     <input type="text" name="Nom" placeholder="Votre nom" required>
     <input type="email" name="Email" placeholder="Votre email" required>
+    <input type="tel" name="Téléphone" placeholder="Votre téléphone (optionnel)">
     <textarea name="Message" placeholder="Collez ici votre courrier / décrivez votre besoin de vérification…" required></textarea>
 
     <label style="font-size:0.9rem;">
@@ -334,7 +528,7 @@
   </div>
 </section>
 
-<section id="contact" class="contact">
+<section id="contact" class="contact reveal">
   <h2>Demande précise</h2>
   <p>Décrivez votre besoin avec le maximum de détails (type de document, délai, format attendu).</p>
 
@@ -345,6 +539,7 @@
 
     <input type="text" name="Nom" placeholder="Votre nom" required>
     <input type="email" name="Email" placeholder="Votre email" required>
+    <input type="tel" name="Téléphone" placeholder="Votre téléphone (optionnel)">
     <select name="Service" required>
       <option value="">Choisir un service…</option>
       <option>Courrier ou relance administrative</option>
@@ -372,17 +567,65 @@
   </div>
 </section>
 
-<section id="paiement">
+<!-- TÉMOIGNAGES -->
+<section id="temoignages" class="reveal">
+  <h2>Ils m'ont fait confiance</h2>
+  <div class="temoignages">
+    <div class="temoignage">
+      <p>« Très rapide et très clair. Mon CV est impeccable, je recommande ! »</p>
+      <p class="etoiles">★★★★★</p>
+      <p class="auteur">— Julie M.</p>
+    </div>
+    <div class="temoignage">
+      <p>« Courrier administratif rédigé en 24h, exactement ce qu'il fallait. Merci ! »</p>
+      <p class="etoiles">★★★★★</p>
+      <p class="auteur">— Karim B.</p>
+    </div>
+    <div class="temoignage">
+      <p>« Mise en page professionnelle et confidentialité respectée. Un vrai soulagement. »</p>
+      <p class="etoiles">★★★★★</p>
+      <p class="auteur">— Sophie L.</p>
+    </div>
+  </div>
+  <p class="note" style="text-align:center;">*(Témoignages d'exemple — à remplacer par vos vrais avis clients au fur et à mesure.)*</p>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="reveal">
+  <h2>Questions fréquentes</h2>
+  <div class="faq-item">
+    <h3>Le devis est-il vraiment gratuit ?</h3>
+    <p>Oui, toujours. Vous décrivez votre besoin, je vous réponds avec un prix et un délai. Vous n'êtes engagé qu'après votre accord.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Mes documents restent-ils confidentiels ?</h3>
+    <p>Oui. Vos informations et documents servent uniquement à traiter votre demande et ne sont jamais revendus ni partagés.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Comment envoyer un fichier (PDF, photo, Word) ?</h3>
+    <p>Cliquez sur le lien email dans l'encadré jaune du formulaire. Votre messagerie s'ouvre avec mon adresse pré-remplie : il suffit d'y joindre votre document.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Quels sont les délais ?</h3>
+    <p>Le délai est indiqué dans chaque devis. Il dépend du type de document et de la longueur. En général, c'est rapide et clairement annoncé.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Comment payer ?</h3>
+    <p>Après acceptation du devis, vous réglez en ligne via Payhip (à partir de 10 €, montant ajustable selon le devis).</p>
+  </div>
+</section>
+
+<section id="paiement" class="reveal">
   <h2>Paiement sécurisé</h2>
   <div class="payhip">
     <h3>Régler après acceptation du devis</h3>
     <p>Une fois le devis accepté, vous pouvez régler directement via Payhip :</p>
     <a class="btn" href="https://payhip.com/b/Gp2LA" target="_blank" rel="noopener">Payer via Payhip</a>
-    <p class="note">À partir de 20 € — vous pouvez saisir le montant exact de votre devis (20 €, 25 €, 35 €…).</p>
+    <p class="note">À partir de 10 € — vous pouvez saisir le montant exact de votre devis (10 €, 20 €, 25 €, 35 €…).</p>
   </div>
 </section>
 
-<section id="mentions">
+<section id="mentions" class="reveal">
   <h2>Mentions légales & Confidentialité</h2>
   <p><strong>Éditeur :</strong> SOS Documents & Courriers</p>
   <p><strong>Contact :</strong> <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a></p>
@@ -399,6 +642,25 @@
     <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a>
   </p>
 </footer>
+
+<!-- BOUTON WHATSAPP FLOTTANT -->
+<a class="whatsapp-float" href="https://wa.me/33600000000?text=Bonjour%2C%20je%20souhaite%20un%20devis%20SOS%20Documents" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+
+<!-- BOUTON RETOUR EN HAUT -->
+<a class="top-btn" href="#" title="Retour en haut">⬆️</a>
+
+<script>
+  // Animation au défilement
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
