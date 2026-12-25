@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOS Documents & Courriers</title>
+  <meta name="description" content="Rédaction, correction, mise en page, CV, courriers administratifs. Devis gratuit et confidentiel.">
+  <style>
+    :root {
+      --bleu: #0a2540;
+      --bleu-clair: #1e4e8c;
+      --jaune: #f5c542;
+      --gris: #f5f7fa;
+      --texte: #1f2937;
+      --blanc: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--texte);
+      line-height: 1.6;
+      background: var(--blanc);
+    }
+    header {
+      background: var(--bleu);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 { font-size: 1.1rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+    }
+    nav a:hover { color: var(--jaune); background: rgba(255,255,255,0.08); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--bleu), var(--bleu-clair));
+      color: #fff;
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+    .hero h2 { font-size: 1.9rem; margin-bottom: 1rem; }
+    .hero p { max-width: 640px; margin: 0 auto 1.8rem; opacity: 0.95; }
+    .btn {
+      display: inline-block;
+      background: var(--jaune);
+      color: var(--bleu);
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.2s;
+      margin: 0.2rem;
+    }
+    .btn:hover { background: #e0b030; }
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border: 2px solid var(--jaune);
+    }
+    .btn-secondary:hover { background: var(--jaune); color: var(--bleu); }
+
+    section { padding: 3rem 1.5rem; max-width: 950px; margin: 0 auto; }
+    section h2 {
+      color: var(--bleu);
+      margin-bottom: 1.5rem;
+      font-size: 1.6rem;
+      text-align: center;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .carte {
+      background: var(--gris);
+      padding: 1.2rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--jaune);
+    }
+    .carte h3 { color: var(--bleu); margin-bottom: 0.4rem; font-size: 1.05rem; }
+    .carte .prix { font-weight: bold; color: var(--bleu-clair); }
+    .carte p { font-size: 0.95rem; }
+
+    .confiance {
+      background: var(--gris);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-radius: 12px;
+      max-width: 900px;
+      margin: 1.5rem auto 0;
+    }
+    .confiance p { margin-bottom: 0.5rem; }
+
+    .contact { text-align: center; padding: 2rem 1.5rem; }
+    .contact form {
+      max-width: 520px;
+      margin: 1.5rem auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      text-align: left;
+    }
+    .contact input, .contact textarea, .contact select {
+      padding: 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fff;
+    }
+    .contact textarea { min-height: 120px; resize: vertical; }
+    .contact button {
+      background: var(--jaune);
+      color: var(--bleu);
+      border: none;
+      padding: 0.9rem;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .contact button:hover { background: #e0b030; }
+    .note { font-size: 0.85rem; color: #666; margin-top: 0.5rem; }
+
+    .payhip {
+      background: var(--gris);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .payhip h3 { color: var(--bleu); margin-bottom: 0.8rem; }
+
+    footer {
+      background: var(--bleu);
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+    footer a { color: var(--jaune); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SOS Documents & Courriers</h1>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#depot">Dépôt courrier</a>
+    <a href="#contact">Contact</a>
+    <a href="#paiement">Paiement</a>
+    <a href="#mentions">Mentions</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Vos documents, rédigés, corrigés et mis en page</h2>
+  <p>Courriers administratifs, relances, CV, lettres de motivation, tableaux et dossiers professionnels. Devis gratuit, réponse claire et confidentielle.</p>
+  <a class="btn" href="#contact">Demander un devis gratuit</a>
+  <a class="btn btn-secondary" href="#depot">Déposer un courrier à vérifier</a>
+</section>
+
+<section id="services">
+  <h2>Mes services</h2>
+  <div class="services">
+    <div class="carte">
+      <h3>✉️ Courriers & relances</h3>
+      <p class="prix">dès 20 €</p>
+      <p>Rédaction de courriers administratifs et relances.</p>
+    </div>
+    <div class="carte">
+      <h3>📄 Mise en page</h3>
+      <p class="prix">dès 10 € la page</p>
+      <p>Mise en page propre et professionnelle de vos documents.</p>
+    </div>
+    <div class="carte">
+      <h3>📊 Tableaux & calculs</h3>
+      <p class="prix">dès 25 €</p>
+      <p>Création et vérification de tableaux et calculs.</p>
+    </div>
+    <div class="carte">
+      <h3>📝 CV</h3>
+      <p class="prix">dès 25 €</p>
+      <p>CV clair et moderne. CV + lettre de motivation : dès 35 €.</p>
+    </div>
+    <div class="carte">
+      <h3>📁 Dossiers pros</h3>
+      <p class="prix">sur devis</p>
+      <p>Dossiers et documents professionnels sur mesure.</p>
+    </div>
+  </div>
+  <div class="confiance">
+    <p>✅ <strong>Devis toujours gratuit</strong> et sans engagement, avant tout travail.</p>
+    <p>✅ Réponse claire avec <strong>prix et délai</strong>.</p>
+    <p>✅ <strong>Confidentialité</strong> garantie de vos documents.</p>
+  </div>
+</section>
+
+<section id="depot" class="contact">
+  <h2>Déposer un courrier à vérifier</h2>
+  <p>Collez ou écrivez votre courrier ci-dessous. Je vous réponds avec un devis gratuit avant toute correction.</p>
+
+  <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="acdb2ddf-0c84-4998-822a-ee9797395b18">
+    <input type="hidden" name="subject" value="Courrier à vérifier - SOS Documents">
+    <input type="hidden" name="from_name" value="Site SOS Documents">
+
+    <input type="text" name="name" placeholder="Votre nom" required>
+    <input type="email" name="email" placeholder="Votre email" required>
+    <textarea name="message" placeholder="Collez ici votre courrier ou décrivez votre besoin de vérification…" required></textarea>
+
+    <label style="font-size:0.9rem;">
+      <input type="checkbox" required> Je comprends que le devis est gratuit et que mes documents restent confidentiels.
+    </label>
+
+    <button type="submit">Envoyer pour vérification</button>
+    <p class="note">Réponse avec prix et délai. Aucun engagement avant accord.</p>
+  </form>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Demande précise</h2>
+  <p>Décrivez votre besoin avec le maximum de détails (type de document, délai, format attendu).</p>
+
+  <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="acdb2ddf-0c84-4998-822a-ee9797395b18">
+    <input type="hidden" name="subject" value="Demande précise - SOS Documents">
+    <input type="hidden" name="from_name" value="Site SOS Documents">
+
+    <input type="text" name="name" placeholder="Votre nom" required>
+    <input type="email" name="email" placeholder="Votre email" required>
+    <select name="service" required>
+      <option value="">Choisir un service…</option>
+      <option>Courrier ou relance administrative</option>
+      <option>Mise en page</option>
+      <option>Tableau et calculs</option>
+      <option>CV</option>
+      <option>CV + lettre de motivation</option>
+      <option>Dossier professionnel</option>
+      <option>Autre</option>
+    </select>
+    <textarea name="message" placeholder="Décrivez votre demande précise (contexte, délai, format…)" required></textarea>
+
+    <label style="font-size:0.9rem;">
+      <input type="checkbox" required> J'accepte que mes informations soient utilisées pour répondre à ma demande.
+    </label>
+
+    <button type="submit">Envoyer ma demande</button>
+    <p class="note">Devis gratuit et sans engagement avant tout travail.</p>
+  </form>
+</section>
+
+<section id="paiement">
+  <h2>Paiement sécurisé</h2>
+  <div class="payhip">
+    <h3>Régler après acceptation du devis</h3>
+    <p>Une fois le devis accepté, vous pouvez régler directement via Payhip :</p>
+    <a class="btn" href="https://payhip.com/VOTRE_LIEN_PAYHIP" target="_blank" rel="noopener">Payer via Payhip</a>
+    <p class="note">Remplacez ce lien par votre boutique Payhip.</p>
+  </div>
+</section>
+
+<section id="mentions">
+  <h2>Mentions légales & Confidentialité</h2>
+  <p><strong>Éditeur :</strong> SOS Documents & Courriers</p>
+  <p><strong>Contact :</strong> <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a></p>
+  <p><strong>Hébergement :</strong> GitHub Pages</p>
+  <p style="margin-top:1rem;">Les informations et documents transmis via ce site sont utilisés uniquement pour répondre à votre demande. Ils ne sont ni revendus ni partagés.</p>
+  <p>Les demandes envoyées via les formulaires sont transmises par Web3Forms vers l’adresse email de contact.</p>
+  <p>Vous pouvez demander la suppression de vos données à tout moment en écrivant à <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a>.</p>
+</section>
+
+<footer>
+  <p>© 2026 SOS Documents & Courriers — Documents confidentiels</p>
+  <p>
+    <a href="https://www.facebook.com/share/1SVenVran6/" target="_blank" rel="noopener">Suivez-nous sur Facebook</a> ·
+    <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a>
+  </p>
+</footer>
+
+</body>
+</html>
