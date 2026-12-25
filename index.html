@@ -7,8 +7,8 @@
   <meta name="description" content="Rédaction, correction, mise en page, CV, courriers administratifs. Devis gratuit et confidentiel.">
   <style>
     :root {
-      --bleu: #0a2540;
-      --bleu-clair: #1e4e8c;
+      --bleu: #1a3a5c;
+      --bleu-clair: #2c5f8a;
       --jaune: #f5c542;
       --gris: #f5f7fa;
       --texte: #1f2937;
@@ -47,13 +47,17 @@
     nav a:hover { color: var(--jaune); background: rgba(255,255,255,0.08); }
 
     .hero {
-      background: linear-gradient(135deg, var(--bleu), var(--bleu-clair));
+      background: linear-gradient(135deg, #1a3a5c, #2c5f8a);
       color: #fff;
       padding: 4rem 1.5rem;
       text-align: center;
     }
-    .hero h2 { font-size: 1.9rem; margin-bottom: 1rem; }
-    .hero p { max-width: 640px; margin: 0 auto 1.8rem; opacity: 0.95; }
+    .hero h2 {
+      font-size: 1.9rem;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .hero p { max-width: 640px; margin: 0 auto 1.8rem; opacity: 0.95; color: #fff; }
     .btn {
       display: inline-block;
       background: var(--jaune);
@@ -115,13 +119,17 @@
       gap: 0.8rem;
       text-align: left;
     }
-    .contact input, .contact textarea, .contact select {
+    .contact input, .contact textarea, .contact select, .contact input[type="file"] {
       padding: 0.7rem;
       border: 1px solid #ccc;
       border-radius: 8px;
       font-family: inherit;
       font-size: 1rem;
       background: #fff;
+    }
+    .contact input[type="file"] {
+      padding: 0.5rem;
+      background: #f9fafb;
     }
     .contact textarea { min-height: 120px; resize: vertical; }
     .contact button {
@@ -136,6 +144,7 @@
     }
     .contact button:hover { background: #e0b030; }
     .note { font-size: 0.85rem; color: #666; margin-top: 0.5rem; }
+    .field-label { font-size: 0.9rem; font-weight: 600; color: var(--bleu); margin-bottom: -0.4rem; }
 
     .payhip {
       background: var(--gris);
@@ -215,16 +224,21 @@
 
 <section id="depot" class="contact">
   <h2>Déposer un courrier à vérifier</h2>
-  <p>Collez ou écrivez votre courrier ci-dessous. Je vous réponds avec un devis gratuit avant toute correction.</p>
+  <p>Collez votre texte ci-dessous <strong>ou importez directement votre document</strong> (PDF, Word, photo…). Je vous réponds avec un devis gratuit avant toute correction.</p>
 
-  <form action="https://api.web3forms.com/submit" method="POST">
+  <form action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
     <input type="hidden" name="access_key" value="acdb2ddf-0c84-4998-822a-ee9797395b18">
     <input type="hidden" name="subject" value="Courrier à vérifier - SOS Documents">
     <input type="hidden" name="from_name" value="Site SOS Documents">
 
     <input type="text" name="name" placeholder="Votre nom" required>
     <input type="email" name="email" placeholder="Votre email" required>
-    <textarea name="message" placeholder="Collez ici votre courrier ou décrivez votre besoin de vérification…" required></textarea>
+
+    <label class="field-label">Importer un fichier (optionnel)</label>
+    <input type="file" name="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt,.odt">
+    <span class="note">Formats acceptés : PDF, Word, image, texte — max 5 Mo. Pour un fichier plus lourd, envoyez-le par email.</span>
+
+    <textarea name="message" placeholder="Ou collez ici votre courrier / décrivez votre besoin de vérification…"></textarea>
 
     <label style="font-size:0.9rem;">
       <input type="checkbox" required> Je comprends que le devis est gratuit et que mes documents restent confidentiels.
@@ -237,9 +251,9 @@
 
 <section id="contact" class="contact">
   <h2>Demande précise</h2>
-  <p>Décrivez votre besoin avec le maximum de détails (type de document, délai, format attendu).</p>
+  <p>Décrivez votre besoin avec le maximum de détails (type de document, délai, format attendu). Vous pouvez aussi joindre un fichier.</p>
 
-  <form action="https://api.web3forms.com/submit" method="POST">
+  <form action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
     <input type="hidden" name="access_key" value="acdb2ddf-0c84-4998-822a-ee9797395b18">
     <input type="hidden" name="subject" value="Demande précise - SOS Documents">
     <input type="hidden" name="from_name" value="Site SOS Documents">
@@ -256,6 +270,11 @@
       <option>Dossier professionnel</option>
       <option>Autre</option>
     </select>
+
+    <label class="field-label">Importer un fichier (optionnel)</label>
+    <input type="file" name="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt,.odt">
+    <span class="note">Formats acceptés : PDF, Word, image, texte — max 5 Mo.</span>
+
     <textarea name="message" placeholder="Décrivez votre demande précise (contexte, délai, format…)" required></textarea>
 
     <label style="font-size:0.9rem;">
