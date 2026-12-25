@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOS Documents & Courriers</title>
   <meta name="description" content="Rédaction, correction, mise en page, CV, courriers administratifs. Devis gratuit et confidentiel.">
+  <link rel="icon" href="logo.png" type="image/png">
   <style>
     :root {
       --bleu: #1a3a5c;
@@ -25,39 +26,71 @@
     header {
       background: var(--bleu);
       color: #fff;
-      padding: 1rem 1.5rem;
+      padding: 0.9rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.8rem;
       position: sticky;
       top: 0;
       z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
-    header h1 { font-size: 1.1rem; }
-    nav { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand img {
+      height: 52px;
+      width: auto;
+      border-radius: 6px;
+      background: #fff;
+      padding: 2px;
+    }
+    .brand span {
+      font-size: 1.1rem;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     nav a {
       color: #fff;
       text-decoration: none;
       font-size: 0.9rem;
-      padding: 0.2rem 0.4rem;
+      padding: 0.25rem 0.45rem;
       border-radius: 4px;
     }
-    nav a:hover { color: var(--jaune); background: rgba(255,255,255,0.08); }
+    nav a:hover { color: var(--jaune); background: rgba(255,255,255,0.1); }
 
     .hero {
       background: linear-gradient(135deg, #1a3a5c, #2c5f8a);
       color: #fff;
-      padding: 4rem 1.5rem;
+      padding: 3.5rem 1.5rem 4rem;
       text-align: center;
     }
+    .hero-logo {
+      max-width: 170px;
+      width: 55%;
+      margin: 0 auto 1.2rem;
+      display: block;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
     .hero h2 {
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       margin-bottom: 1rem;
       color: #fff;
     }
-    .hero p { max-width: 640px; margin: 0 auto 1.8rem; opacity: 0.95; color: #fff; }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 1.8rem;
+      opacity: 0.95;
+      color: #fff;
+    }
     .btn {
       display: inline-block;
       background: var(--jaune);
@@ -95,7 +128,9 @@
       padding: 1.2rem;
       border-radius: 10px;
       border-left: 4px solid var(--jaune);
+      transition: transform 0.15s;
     }
+    .carte:hover { transform: translateY(-2px); }
     .carte h3 { color: var(--bleu); margin-bottom: 0.4rem; font-size: 1.05rem; }
     .carte .prix { font-weight: bold; color: var(--bleu-clair); }
     .carte p { font-size: 0.95rem; }
@@ -169,7 +204,10 @@
 <body>
 
 <header>
-  <h1>SOS Documents & Courriers</h1>
+  <a class="brand" href="#">
+    <img src="logo.png" alt="Logo SOS Documents">
+    <span>SOS Documents & Courriers</span>
+  </a>
   <nav>
     <a href="#services">Services</a>
     <a href="#depot">Dépôt courrier</a>
@@ -180,6 +218,7 @@
 </header>
 
 <section class="hero">
+  <img src="logo.png" alt="Logo SOS Documents & Courriers" class="hero-logo">
   <h2>Vos documents, rédigés, corrigés et mis en page</h2>
   <p>Courriers administratifs, relances, CV, lettres de motivation, tableaux et dossiers professionnels. Devis gratuit, réponse claire et confidentielle.</p>
   <a class="btn" href="#contact">Demander un devis gratuit</a>
@@ -226,19 +265,20 @@
   <h2>Déposer un courrier à vérifier</h2>
   <p>Collez votre texte ci-dessous <strong>ou importez directement votre document</strong> (PDF, Word, photo…). Je vous réponds avec un devis gratuit avant toute correction.</p>
 
-  <form action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
-    <input type="hidden" name="access_key" value="acdb2ddf-0c84-4998-822a-ee9797395b18">
-    <input type="hidden" name="subject" value="Courrier à vérifier - SOS Documents">
-    <input type="hidden" name="from_name" value="Site SOS Documents">
+  <form action="https://formsubmit.co/sosdocuments.contact@gmail.com" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" value="Courrier à vérifier - SOS Documents">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://yallouche90-beep.github.io/SOS-documents-et-courriers-/merci.html">
 
-    <input type="text" name="name" placeholder="Votre nom" required>
-    <input type="email" name="email" placeholder="Votre email" required>
+    <input type="text" name="Nom" placeholder="Votre nom" required>
+    <input type="email" name="Email" placeholder="Votre email" required>
 
     <label class="field-label">Importer un fichier (optionnel)</label>
-    <input type="file" name="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt,.odt">
-    <span class="note">Formats acceptés : PDF, Word, image, texte — max 5 Mo. Pour un fichier plus lourd, envoyez-le par email.</span>
+    <input type="file" name="Pièce jointe" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt,.odt">
+    <span class="note">Formats acceptés : PDF, Word, image, texte — max 10 Mo.</span>
 
-    <textarea name="message" placeholder="Ou collez ici votre courrier / décrivez votre besoin de vérification…"></textarea>
+    <textarea name="Message" placeholder="Ou collez ici votre courrier / décrivez votre besoin de vérification…"></textarea>
 
     <label style="font-size:0.9rem;">
       <input type="checkbox" required> Je comprends que le devis est gratuit et que mes documents restent confidentiels.
@@ -253,14 +293,15 @@
   <h2>Demande précise</h2>
   <p>Décrivez votre besoin avec le maximum de détails (type de document, délai, format attendu). Vous pouvez aussi joindre un fichier.</p>
 
-  <form action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
-    <input type="hidden" name="access_key" value="acdb2ddf-0c84-4998-822a-ee9797395b18">
-    <input type="hidden" name="subject" value="Demande précise - SOS Documents">
-    <input type="hidden" name="from_name" value="Site SOS Documents">
+  <form action="https://formsubmit.co/sosdocuments.contact@gmail.com" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" value="Demande précise - SOS Documents">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://yallouche90-beep.github.io/SOS-documents-et-courriers-/merci.html">
 
-    <input type="text" name="name" placeholder="Votre nom" required>
-    <input type="email" name="email" placeholder="Votre email" required>
-    <select name="service" required>
+    <input type="text" name="Nom" placeholder="Votre nom" required>
+    <input type="email" name="Email" placeholder="Votre email" required>
+    <select name="Service" required>
       <option value="">Choisir un service…</option>
       <option>Courrier ou relance administrative</option>
       <option>Mise en page</option>
@@ -272,10 +313,10 @@
     </select>
 
     <label class="field-label">Importer un fichier (optionnel)</label>
-    <input type="file" name="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt,.odt">
-    <span class="note">Formats acceptés : PDF, Word, image, texte — max 5 Mo.</span>
+    <input type="file" name="Pièce jointe" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt,.odt">
+    <span class="note">Formats acceptés : PDF, Word, image, texte — max 10 Mo.</span>
 
-    <textarea name="message" placeholder="Décrivez votre demande précise (contexte, délai, format…)" required></textarea>
+    <textarea name="Message" placeholder="Décrivez votre demande précise (contexte, délai, format…)" required></textarea>
 
     <label style="font-size:0.9rem;">
       <input type="checkbox" required> J'accepte que mes informations soient utilisées pour répondre à ma demande.
@@ -302,7 +343,7 @@
   <p><strong>Contact :</strong> <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a></p>
   <p><strong>Hébergement :</strong> GitHub Pages</p>
   <p style="margin-top:1rem;">Les informations et documents transmis via ce site sont utilisés uniquement pour répondre à votre demande. Ils ne sont ni revendus ni partagés.</p>
-  <p>Les demandes envoyées via les formulaires sont transmises par Web3Forms vers l’adresse email de contact.</p>
+  <p>Les demandes envoyées via les formulaires sont transmises par FormSubmit vers l’adresse email de contact.</p>
   <p>Vous pouvez demander la suppression de vos données à tout moment en écrivant à <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a>.</p>
 </section>
 
