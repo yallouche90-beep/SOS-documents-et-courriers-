@@ -1,1057 +1,724 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aide rédaction courrier, CV, dossier MDPH | SOS Documents &amp; Courriers</title>
-<meta name="description" content="Aide à la rédaction de courriers administratifs, CV, lettres de motivation, dossiers MDPH, APA, surendettement et mise en page. Devis gratuit, confidentiel, 100 % en ligne partout en France, basé près d'Aix-en-Provence.">
-<meta name="theme-color" content="#12365e">
-<meta property="og:title" content="SOS Documents &amp; Courriers — Aide rédaction administrative">
-<meta property="og:description" content="Courriers, CV, dossiers MDPH et mise en page. Devis gratuit, réponse sous 24 h ouvrées, 100 % en ligne.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:image" content="https://yallouche90-beep.github.io/SOS-documents-et-courriers-/logo.png">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://yallouche90-beep.github.io/SOS-documents-et-courriers-/">
-<meta property="og:url" content="https://yallouche90-beep.github.io/SOS-documents-et-courriers-/">
-<meta property="og:site_name" content="SOS Documents &amp; Courriers">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SOS Documents &amp; Courriers — Aide rédaction administrative">
-<meta name="twitter:description" content="Courriers, CV, dossiers MDPH et mise en page. Devis gratuit, 100 % en ligne.">
-<meta name="twitter:image" content="https://yallouche90-beep.github.io/SOS-documents-et-courriers-/logo.png">
-<link rel="preconnect" href="https://api.web3forms.com">
-<link rel="icon" type="image/png" href="grok_1798279832682.png">
-<link rel="apple-touch-icon" href="grok_1798279826933.png">
-<style>
-:root {
-  --bleu: #12365e;
-  --bleu2: #0d2a4a;
-  --orange: #c2570c;
-  --orange-hover: #a84a08;
-  --wa: #167a3e;
-  --wa-hover: #106230;
-  --fond: #f4f7fb;
-  --texte: #243447;
-  --gris: #5b6b7f;
-  --bordure: #e3eaf2;
-  --blanc: #ffffff;
-  --ombre: 0 4px 20px rgba(18, 54, 94, 0.08);
-  --radius: 16px;
-  --radius-sm: 10px;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: var(--texte);
-  line-height: 1.6;
-  background: var(--blanc);
-  -webkit-font-smoothing: antialiased;
-}
-
-a { color: inherit; text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-img { display: block; max-width: 100%; height: auto; }
-
-.wrap {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* ——— Header ——— */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--bordure);
-}
-
-.bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 64px;
-}
-
-.logo-img {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-  border-radius: 10px;
-  object-fit: cover;
-  box-shadow: 0 1px 4px rgba(18, 54, 94, 0.2);
-}
-
-.nom {
-  font-weight: 800;
-  color: var(--bleu);
-  font-size: 16px;
-  white-space: nowrap;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-
-.nom span { color: var(--orange); }
-
-.nom-sub {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--gris);
-  letter-spacing: 0;
-}
-
-nav {
-  display: none;
-  margin-left: auto;
-  gap: 26px;
-  font-weight: 600;
-  font-size: 15px;
-}
-
-nav a {
-  color: var(--texte);
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-nav a:hover {
-  color: var(--orange);
-  text-decoration: none;
-}
-
-.btn {
-  display: inline-block;
-  background: var(--orange);
-  color: #fff !important;
-  text-decoration: none !important;
-  font-weight: 700;
-  border: 0;
-  border-radius: 999px;
-  padding: 13px 24px;
-  font-size: 16px;
-  cursor: pointer;
-  text-align: center;
-  transition: background 0.15s, transform 0.1s;
-  line-height: 1.3;
-}
-
-.btn:hover { background: var(--orange-hover); }
-.btn:active { transform: scale(0.98); }
-
-.btn-petit {
-  margin-left: auto;
-  padding: 9px 18px;
-  font-size: 14px;
-}
-
-.btn-blanc {
-  background: #fff;
-  color: var(--bleu) !important;
-  border: 2px solid rgba(255, 255, 255, 0.45);
-}
-
-.btn-blanc:hover {
-  background: #f0f4f9;
-  border-color: transparent;
-}
-
-.btn-wa {
-  background: var(--wa);
-  color: #fff !important;
-}
-
-.btn-wa:hover { background: var(--wa-hover); }
-
-@media (min-width: 820px) {
-  nav { display: flex; }
-  .btn-petit { margin-left: 12px; }
-  .nom { font-size: 17px; }
-}
-
-/* ——— Hero ——— */
-.hero {
-  background: linear-gradient(155deg, var(--bleu) 0%, var(--bleu2) 100%);
-  color: #fff;
-  padding: 52px 0 56px;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  right: -80px;
-  top: -60px;
-  width: 320px;
-  height: 320px;
-  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.hero h1 {
-  font-size: 30px;
-  line-height: 1.2;
-  margin-bottom: 16px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  max-width: 640px;
-}
-
-.hero p {
-  font-size: 17px;
-  color: #c8d9ec;
-  max-width: 580px;
-}
-
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 22px 0 28px;
-  list-style: none;
-}
-
-.badges li {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-@media (min-width: 760px) {
-  .hero h1 { font-size: 42px; }
-  .hero { padding: 64px 0 72px; }
-}
-
-/* ——— Sections ——— */
-section {
-  padding: 52px 0;
-  scroll-margin-top: 72px;
-}
-
-section.alt { background: var(--fond); }
-
-h2 {
-  font-size: 26px;
-  color: var(--bleu);
-  line-height: 1.25;
-  margin-bottom: 10px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.intro {
-  color: var(--gris);
-  max-width: 680px;
-  margin-bottom: 28px;
-  font-size: 16px;
-}
-
-.intro a {
-  color: var(--bleu);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.intro a:hover { color: var(--orange); }
-
-@media (min-width: 760px) {
-  h2 { font-size: 32px; }
-  section { padding: 64px 0; }
-}
-
-/* ——— Cartes services ——— */
-.cartes {
-  display: grid;
-  gap: 18px;
-}
-
-@media (min-width: 760px) {
-  .cartes { grid-template-columns: 1fr 1fr; }
-}
-
-.carte {
-  background: var(--blanc);
-  border: 1px solid var(--bordure);
-  border-radius: var(--radius);
-  padding: 24px;
-  box-shadow: var(--ombre);
-  transition: box-shadow 0.2s, border-color 0.2s;
-}
-
-.carte:hover {
-  box-shadow: 0 8px 28px rgba(18, 54, 94, 0.12);
-  border-color: #c5d4e8;
-}
-
-.carte h3 {
-  color: var(--bleu);
-  font-size: 19px;
-  margin-bottom: 6px;
-  font-weight: 700;
-}
-
-.prix {
-  color: var(--orange);
-  font-weight: 800;
-  margin-bottom: 12px;
-  font-size: 16px;
-}
-
-.carte ul {
-  padding-left: 18px;
-  color: var(--gris);
-  font-size: 15px;
-}
-
-.carte ul li { margin-bottom: 4px; }
-
-.delai {
-  margin-top: 14px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--bleu);
-  background: #eef3f9;
-  display: inline-block;
-  padding: 5px 12px;
-  border-radius: 999px;
-}
-
-/* ——— Avant / après ——— */
-.avantapres {
-  display: grid;
-  gap: 18px;
-}
-
-@media (min-width: 760px) {
-  .avantapres { grid-template-columns: 1fr 1fr; }
-}
-
-.etiquette {
-  display: inline-block;
-  padding: 5px 14px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-
-.rouge { background: #fdecec; color: #a33; }
-.vert { background: #e6f4ea; color: #1d6b38; }
-
-.avantapres .carte p {
-  font-size: 15px;
-  color: var(--texte);
-  line-height: 1.55;
-}
-
-/* ——— Étapes ——— */
-.etapes {
-  display: grid;
-  gap: 18px;
-}
-
-@media (min-width: 760px) {
-  .etapes { grid-template-columns: repeat(3, 1fr); }
-}
-
-.num {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--orange);
-  color: #fff;
-  font-weight: 800;
-  display: grid;
-  place-items: center;
-  margin-bottom: 12px;
-  font-size: 17px;
-}
-
-.etapes .carte h3 { margin-bottom: 8px; }
-.etapes .carte p { color: var(--gris); font-size: 15px; }
-
-.note-conf {
-  margin-top: 24px;
-  font-size: 14px;
-  color: var(--gris);
-  background: #eef3f9;
-  border-radius: var(--radius-sm);
-  padding: 14px 18px;
-  border-left: 4px solid var(--bleu);
-}
-
-/* ——— Formulaire ——— */
-form {
-  background: var(--blanc);
-  border: 1px solid var(--bordure);
-  border-radius: var(--radius);
-  padding: 24px;
-  display: grid;
-  gap: 16px;
-  box-shadow: var(--ombre);
-  max-width: 640px;
-}
-
-label {
-  font-weight: 700;
-  font-size: 15px;
-  display: grid;
-  gap: 6px;
-  color: var(--texte);
-}
-
-input, select, textarea {
-  font: inherit;
-  padding: 12px 14px;
-  border: 1.5px solid #c9d5e2;
-  border-radius: var(--radius-sm);
-  width: 100%;
-  transition: border-color 0.15s, box-shadow 0.15s;
-  background: #fff;
-  color: var(--texte);
-}
-
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--bleu);
-  box-shadow: 0 0 0 3px rgba(18, 54, 94, 0.15);
-}
-
-textarea { resize: vertical; min-height: 110px; }
-
-.note {
-  font-size: 13px;
-  color: var(--gris);
-  font-weight: 400;
-}
-
-fieldset { border: 0; padding: 0; }
-
-legend {
-  font-weight: 700;
-  font-size: 15px;
-  margin-bottom: 10px;
-  color: var(--texte);
-}
-
-.choix {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.choix label {
-  display: block;
-  font-weight: 600;
-}
-
-.choix input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-}
-
-.choix span {
-  display: inline-block;
-  padding: 10px 16px;
-  border: 2px solid #c9d5e2;
-  border-radius: 999px;
-  background: #fff;
-  cursor: pointer;
-  font-size: 14px;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
-  user-select: none;
-}
-
-.choix span:hover { border-color: var(--bleu); }
-
-.choix input:checked + span {
-  background: var(--bleu);
-  border-color: var(--bleu);
-  color: #fff;
-}
-
-.choix input:focus-visible + span {
-  outline: 3px solid var(--orange);
-  outline-offset: 2px;
-}
-
-form .btn {
-  margin-top: 4px;
-  width: 100%;
-  max-width: 320px;
-}
-
-.form-alt {
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid var(--bordure);
-  font-size: 15px;
-  color: var(--gris);
-}
-
-.form-alt a {
-  color: var(--wa);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.form-alt a:hover { text-decoration: underline; }
-
-/* ——— FAQ ——— */
-details {
-  background: var(--blanc);
-  border: 1px solid var(--bordure);
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin-bottom: 10px;
-  transition: box-shadow 0.15s;
-}
-
-details[open] { box-shadow: var(--ombre); }
-
-summary {
-  font-weight: 700;
-  color: var(--bleu);
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-summary::-webkit-details-marker { display: none; }
-
-summary::after {
-  content: "+";
-  font-size: 20px;
-  font-weight: 400;
-  color: var(--gris);
-  flex-shrink: 0;
-}
-
-details[open] summary::after { content: "−"; }
-
-details p {
-  margin-top: 12px;
-  color: var(--gris);
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-/* ——— Footer ——— */
-footer {
-  background: var(--bleu2);
-  color: #b8cde0;
-  padding: 40px 0 110px;
-  font-size: 14px;
-}
-
-footer h2 {
-  color: #fff;
-  font-size: 18px;
-  margin-bottom: 14px;
-}
-
-footer a {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-footer a:hover { color: var(--orange); }
-
-footer p { margin-bottom: 12px; line-height: 1.6; }
-
-.footer-contact {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-/* ——— Bouton flottant mobile ——— */
-.flottant {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 90;
-  padding: 12px 20px;
-  font-size: 15px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
-}
-
-@media (min-width: 820px) {
-  .flottant { display: none; }
-  footer { padding-bottom: 40px; }
-}
-
-/* ——— Accessibilité ——— */
-:focus-visible {
-  outline: 3px solid var(--orange);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--bleu);padding:10px 16px;z-index:200}.skip:focus{left:8px;top:8px}.hp{position:absolute;left:-9999px;opacity:0}
-</style>
-<script type="application/ld+json">
-[
- {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "SOS Documents & Courriers",
-  "url": "https://yallouche90-beep.github.io/SOS-documents-et-courriers-/",
-  "image": "https://yallouche90-beep.github.io/SOS-documents-et-courriers-/logo.png",
-  "email": "sosdocuments.contact@gmail.com",
-  "telephone": "+33613083696",
-  "description": "Aide à la rédaction de courriers administratifs, CV, lettres de motivation, dossiers MDPH, APA et surendettement.",
-  "areaServed": {
-   "@type": "Country",
-   "name": "France"
-  },
-  "address": {
-   "@type": "PostalAddress",
-   "addressLocality": "Aix-en-Provence",
-   "addressRegion": "Provence-Alpes-Côte d'Azur",
-   "addressCountry": "FR"
-  },
-  "priceRange": "€",
-  "availableLanguage": "fr"
- },
- {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-   {
-    "@type": "Question",
-    "name": "Le devis est-il vraiment gratuit ?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Oui, toujours. Vous décrivez votre besoin, je vous réponds avec un prix et un délai. Vous n’êtes engagé qu’après votre accord."
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOS Documents & Courriers</title>
+  <meta name="description" content="Rédaction, correction, mise en page, CV, courriers administratifs. Devis gratuit et confidentiel.">
+  <link rel="icon" href="logo.png" type="image/png">
+  <style>
+    :root {
+      --bleu: #1a3a5c;
+      --bleu-clair: #2c5f8a;
+      --jaune: #f5c542;
+      --gris: #f5f7fa;
+      --texte: #1f2937;
+      --blanc: #ffffff;
     }
-   },
-   {
-    "@type": "Question",
-    "name": "Mes documents restent-ils confidentiels ?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Oui. Vos informations et documents servent uniquement à traiter votre demande et ne sont jamais revendus ni partagés."
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--texte);
+      line-height: 1.6;
+      background: var(--blanc);
+      transition: background 0.3s, color 0.3s;
     }
-   },
-   {
-    "@type": "Question",
-    "name": "Quels sont les délais ?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Courriers simples : 24 à 48 h. CV et lettres : 48 à 72 h. Dossiers complexes : délai indiqué dans le devis."
+
+    @media (prefers-color-scheme: dark) {
+      body { background: #0f172a; color: #e2e8f0; }
+      section { background: transparent; }
+      .carte, .confiance, .step, .faq-item, .payhip, .file-box, .partenaire-box {
+        background: #1e293b !important;
+        color: #e2e8f0;
+      }
+      .carte h3, .step h3, .faq-item h3, .payhip h3, .file-box strong, .partenaire-box h3 { color: #f5c542 !important; }
+      .contact input, .contact textarea, .contact select {
+        background: #1e293b;
+        color: #e2e8f0;
+        border-color: #334155;
+      }
+      .note { color: #94a3b8; }
+      footer { background: #0b1a2e; }
+      header { background: #0b1a2e; }
     }
-   },
-   {
-    "@type": "Question",
-    "name": "Comment payer ?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Après acceptation du devis, vous recevez un lien de paiement sécurisé par carte avec le montant exact."
+
+    .marquee-bar {
+      background: #0f2840;
+      color: var(--jaune);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 2px solid var(--jaune);
     }
-   },
-   {
-    "@type": "Question",
-    "name": "Où êtes-vous basé ?",
-    "acceptedAnswer": {
-     "@type": "Answer",
-     "text": "Le service est 100 % en ligne, partout en France. Je suis basé près d’Aix-en-Provence."
+    .marquee-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: defilement 45s linear infinite;
     }
-   }
-  ]
- }
-]
-</script>
+    .marquee-content span {
+      display: inline-block;
+      margin-right: 2.5rem;
+    }
+    @keyframes defilement {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    header {
+      background: var(--bleu);
+      color: #fff;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand img {
+      height: 52px;
+      width: auto;
+      border-radius: 6px;
+      background: #fff;
+      padding: 2px;
+    }
+    .brand span { font-size: 1.1rem; font-weight: bold; line-height: 1.2; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.45rem;
+      border-radius: 4px;
+    }
+    nav a:hover { color: var(--jaune); background: rgba(255,255,255,0.1); }
+
+    .hero {
+      background: linear-gradient(135deg, #1a3a5c, #2c5f8a);
+      color: #fff;
+      padding: 3.5rem 1.5rem 4rem;
+      text-align: center;
+    }
+    .hero-logo {
+      max-width: 170px;
+      width: 55%;
+      margin: 0 auto 1.2rem;
+      display: block;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
+    .hero h2 { font-size: 1.85rem; margin-bottom: 1rem; color: #fff; }
+    .hero p { max-width: 640px; margin: 0 auto 1.8rem; opacity: 0.95; color: #fff; }
+    .btn {
+      display: inline-block;
+      background: var(--jaune);
+      color: var(--bleu);
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      margin: 0.2rem;
+    }
+    .btn:hover { background: #e0b030; transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border: 2px solid var(--jaune);
+    }
+    .btn-secondary:hover { background: var(--jaune); color: var(--bleu); }
+
+    section { padding: 3rem 1.5rem; max-width: 950px; margin: 0 auto; }
+    section h2 { color: var(--bleu); margin-bottom: 1.5rem; font-size: 1.6rem; text-align: center; }
+    @media (prefers-color-scheme: dark) {
+      section h2 { color: var(--jaune); }
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .step {
+      background: var(--gris);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border-top: 4px solid var(--jaune);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .step:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+    .step-num {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 0.8rem;
+      background: var(--bleu);
+      color: var(--jaune);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .step h3 { color: var(--bleu); font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .step p { font-size: 0.92rem; }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .carte {
+      background: var(--gris);
+      padding: 1.2rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--jaune);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .carte:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    .carte h3 { color: var(--bleu); margin-bottom: 0.4rem; font-size: 1.05rem; }
+    .carte .prix { font-weight: bold; color: var(--bleu-clair); }
+    .carte p { font-size: 0.95rem; }
+
+    .confiance {
+      background: var(--gris);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-radius: 12px;
+      max-width: 900px;
+      margin: 1.5rem auto 0;
+    }
+    .confiance p { margin-bottom: 0.5rem; }
+    .lock { font-size: 1.5rem; display: block; margin-bottom: 0.5rem; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .stat {
+      background: var(--bleu);
+      color: #fff;
+      padding: 1.2rem;
+      border-radius: 12px;
+    }
+    .stat strong { display: block; font-size: 1.8rem; color: var(--jaune); }
+    .stat span { font-size: 0.85rem; }
+
+    .contact { text-align: center; padding: 2rem 1.5rem; }
+    .contact form {
+      max-width: 520px;
+      margin: 1.5rem auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      text-align: left;
+    }
+    .contact input, .contact textarea, .contact select {
+      padding: 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fff;
+    }
+    .contact textarea { min-height: 120px; resize: vertical; }
+    .contact button {
+      background: var(--jaune);
+      color: var(--bleu);
+      border: none;
+      padding: 0.9rem;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .contact button:hover { background: #e0b030; }
+    .note { font-size: 0.85rem; color: #666; margin-top: 0.5rem; }
+
+    .faq-item {
+      background: var(--gris);
+      border-radius: 10px;
+      margin-bottom: 0.8rem;
+      padding: 1rem 1.2rem;
+      border-left: 4px solid var(--bleu-clair);
+    }
+    .faq-item h3 { color: var(--bleu); font-size: 1rem; margin-bottom: 0.3rem; }
+    .faq-item p { font-size: 0.93rem; }
+
+    .temoignages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .temoignage {
+      background: var(--gris);
+      border-radius: 12px;
+      padding: 1.2rem;
+      border-left: 4px solid var(--jaune);
+      font-style: italic;
+    }
+    .temoignage .auteur {
+      margin-top: 0.6rem;
+      font-style: normal;
+      font-weight: bold;
+      color: var(--bleu-clair);
+      font-size: 0.9rem;
+    }
+    .temoignage .etoiles { color: var(--jaune); font-style: normal; }
+
+    /* PARTENAIRE */
+    .partenaire-box {
+      background: var(--gris);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      border: 2px solid var(--jaune);
+      margin-top: 1.5rem;
+    }
+    .partenaire-box h3 {
+      color: var(--bleu);
+      text-align: center;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    .partenaire-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 auto 1.5rem;
+      max-width: 600px;
+    }
+    .partenaire-box li {
+      padding: 0.5rem 0;
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .partenaire-box li:last-child { border-bottom: none; }
+
+    .payhip {
+      background: var(--gris);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      margin-top: 2rem;
+    }
+    .payhip h3 { color: var(--bleu); margin-bottom: 0.8rem; }
+
+    .file-box {
+      background: #fff8e1;
+      border: 1px dashed var(--jaune);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 1rem;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    .file-box strong { color: var(--bleu); }
+
+    footer {
+      background: var(--bleu);
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+    footer a { color: var(--jaune); text-decoration: none; }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #25D366;
+      color: #fff;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 200;
+      transition: transform 0.2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); }
+
+    .top-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--jaune);
+      color: var(--bleu);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 200;
+      transition: transform 0.2s;
+    }
+    .top-btn:hover { transform: scale(1.1); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
 <body>
-<a class="skip" href="#contenu">Aller au contenu</a>
+
+<div class="marquee-bar">
+  <div class="marquee-content">
+    <span>📄 Lettres administratives</span>
+    <span>📩 Relances et mises en demeure</span>
+    <span>📝 CV et lettres de motivation</span>
+    <span>📊 Tableaux Excel et calculs</span>
+    <span>📁 Dossiers de surendettement</span>
+    <span>🏠 Courriers propriétaires / locataires</span>
+    <span>⚖️ Courriers de résiliation</span>
+    <span>📑 Contestations d'amendes</span>
+    <span>🏥 Dossiers MDPH / APA</span>
+    <span>🎓 Dossiers de bourses et inscriptions</span>
+    <span>💼 Devis et factures</span>
+    <span>📮 Courriers de réclamation</span>
+    <span>🔍 Corrections orthographiques et syntaxe</span>
+    <span>📐 Mise en page professionnelle</span>
+    <span>📋 Attestations et déclarations</span>
+    <span>📧 Emails professionnels</span>
+    <span>📝 Comptes rendus de réunion</span>
+    <span>📚 Mémoires et rapports</span>
+    <span>🧾 Mises en forme de devis</span>
+    <span>📦 Suivi de dossiers</span>
+    <span>📄 Lettres de démission</span>
+    <span>🤝 Contrats simples</span>
+    <span>📢 Annonces et communiqués</span>
+    <span>📑 Dossiers de retraite</span>
+    <span>💡 Et bien plus sur devis…</span>
+  </div>
+</div>
 
 <header>
-  <div class="wrap bar">
-    <a href="#" aria-label="Accueil SOS Documents & Courriers">
-      <img class="logo-img" src="grok_1798279826933.png" width="44" height="44" alt="Logo SOS Documents &amp; Courriers" decoding="async">
-    </a>
-    <div class="nom">
-      SOS Documents <span>&amp; Courriers</span>
-      <span class="nom-sub">Près d’Aix-en-Provence · 100 % en ligne</span>
-    </div>
-    <nav aria-label="Navigation principale">
-      <a href="#services">Services</a>
-      <a href="#tarifs">Tarifs</a>
-      <a href="#fonctionnement">Comment ça marche</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn btn-petit" href="#devis">Devis gratuit</a>
-  </div>
+  <a class="brand" href="#">
+    <img src="logo.png" alt="Logo SOS Documents">
+    <span>SOS Documents & Courriers</span>
+  </a>
+  <nav>
+    <a href="#etapes">Comment ça marche</a>
+    <a href="#services">Services</a>
+    <a href="#depot">Dépôt courrier</a>
+    <a href="#contact">Contact</a>
+    <a href="#partenaires">Partenaires</a>
+    <a href="#temoignages">Avis</a>
+    <a href="#faq">FAQ</a>
+    <a href="#paiement">Paiement</a>
+    <a href="#mentions">Mentions</a>
+  </nav>
 </header>
 
-<main id="contenu">
-  <div class="hero" role="region" aria-label="Présentation">
-    <div class="wrap">
-      <h1>Vos courriers et dossiers, rédigés proprement, sans stress</h1>
-      <p>Aide à la rédaction de courriers administratifs, CV, dossiers MDPH ou de surendettement, et mise en page. Vous expliquez avec vos mots, je m’occupe de la forme. 100&nbsp;% en ligne, partout en France.</p>
-      <ul class="badges">
-        <li>✓ Devis gratuit</li>
-        <li>✓ Réponse sous 24&nbsp;h ouvrées</li>
-        <li>✓ Confidentiel</li>
-        <li>✓ Près d’Aix-en-Provence</li>
-      </ul>
-      <div class="cta">
-        <a class="btn" href="#devis">Demander mon devis gratuit</a>
-        <a class="btn btn-wa" href="https://wa.me/33613083696?text=Bonjour%2C%20je%20souhaite%20un%20devis%20gratuit%20pour%20un%20document." target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-        <a class="btn btn-blanc" href="mailto:sosdocuments.contact@gmail.com?subject=Demande%20de%20devis%20%E2%80%94%20SOS%20Documents">Écrire par email</a>
-      </div>
+<section class="hero">
+  <img src="logo.png" alt="Logo SOS Documents & Courriers" class="hero-logo">
+  <h2>Vos documents, rédigés, corrigés et mis en page</h2>
+  <p>Courriers administratifs, relances, CV, lettres de motivation, tableaux et dossiers professionnels. Devis gratuit, réponse claire et confidentielle.</p>
+  <a class="btn" href="#contact">Demander un devis gratuit</a>
+  <a class="btn btn-secondary" href="#depot">Déposer un courrier à vérifier</a>
+</section>
+
+<section id="etapes" class="reveal">
+  <h2>Comment ça marche ?</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Vous décrivez votre besoin</h3>
+      <p>Via le formulaire ou par email, en joignant votre document si besoin.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Devis gratuit et clair</h3>
+      <p>Je vous réponds avec un prix et un délai précis, sans engagement.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Paiement et réalisation</h3>
+      <p>Vous réglez par Payhip après accord, et je réalise votre document.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="reveal">
+  <h2>Mes services</h2>
+  <div class="services">
+    <div class="carte">
+      <h3>✉️ Courriers & relances</h3>
+      <p class="prix">dès 20 €</p>
+      <p>Rédaction de courriers administratifs et relances.</p>
+    </div>
+    <div class="carte">
+      <h3>📄 Mise en page</h3>
+      <p class="prix">dès 10 € la page</p>
+      <p>Mise en page propre et professionnelle de vos documents.</p>
+    </div>
+    <div class="carte">
+      <h3>📊 Tableaux & calculs</h3>
+      <p class="prix">dès 25 €</p>
+      <p>Création et vérification de tableaux et calculs.</p>
+    </div>
+    <div class="carte">
+      <h3>📝 CV</h3>
+      <p class="prix">dès 25 €</p>
+      <p>CV clair et moderne. CV + lettre de motivation : dès 35 €.</p>
+    </div>
+    <div class="carte">
+      <h3>📁 Dossiers pros</h3>
+      <p class="prix">sur devis</p>
+      <p>Dossiers et documents professionnels sur mesure.</p>
     </div>
   </div>
 
-  <section id="services"><span id="tarifs"></span>
-    <div class="wrap">
-      <h2>Quatre types d’aide, des prix annoncés</h2>
-      <p class="intro">Le prix exact dépend de votre document&nbsp;: il vous est toujours annoncé dans le devis gratuit, avant tout engagement.</p>
-      <div class="cartes">
-        <div class="carte">
-          <h3>✉️ Administratif</h3>
-          <div class="prix">dès 20&nbsp;€</div>
-          <ul>
-            <li>Courriers administratifs et relances</li>
-            <li>Contestations d’amendes</li>
-            <li>Résiliations et réclamations</li>
-            <li>Courriers propriétaire / locataire</li>
-            <li>Mises en demeure</li>
-          </ul>
-          <p class="delai">Délai habituel&nbsp;: 24 à 48&nbsp;h</p>
-        </div>
-        <div class="carte">
-          <h3>📝 Emploi</h3>
-          <div class="prix">CV dès 25&nbsp;€ — CV + lettre dès 35&nbsp;€</div>
-          <ul>
-            <li>CV clair et moderne</li>
-            <li>Lettre de motivation</li>
-            <li>Lettre de démission</li>
-            <li>Emails professionnels</li>
-          </ul>
-          <p class="delai">Délai habituel&nbsp;: 48 à 72&nbsp;h</p>
-        </div>
-        <div class="carte">
-          <h3>📁 Dossiers sensibles</h3>
-          <div class="prix">sur devis</div>
-          <ul>
-            <li>Dossiers MDPH et APA</li>
-            <li>Dossiers de surendettement</li>
-            <li>Dossiers de retraite</li>
-            <li>Bourses et inscriptions</li>
-          </ul>
-          <p class="delai">Délai annoncé dans le devis</p>
-        </div>
-        <div class="carte">
-          <h3>📄 Pro &amp; mise en page</h3>
-          <div class="prix">mise en page dès 10&nbsp;€ / page</div>
-          <ul>
-            <li>Correction orthographe et syntaxe</li>
-            <li>Tableaux Excel et calculs dès 25&nbsp;€</li>
-            <li>Devis et factures</li>
-            <li>Comptes rendus, attestations, annonces</li>
-          </ul>
-          <p class="delai">Délai annoncé dans le devis</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="confiance">
+    <span class="lock">🔒</span>
+    <p>✅ <strong>Devis toujours gratuit</strong> et sans engagement, avant tout travail.</p>
+    <p>✅ Réponse claire avec <strong>prix et délai</strong>.</p>
+    <p>✅ <strong>Confidentialité</strong> garantie de vos documents.</p>
+  </div>
 
-  <section class="alt">
-    <div class="wrap">
-      <h2>Avant / après</h2>
-      <p class="intro"><strong>Exemple de reformulation</strong> — texte inventé pour illustrer le travail, ce n’est pas un témoignage client.</p>
-      <div class="avantapres">
-        <div class="carte">
-          <span class="etiquette rouge">Avant — vos mots, en vrac</span>
-          <p>« bonjour je vous ecrit parce que j’ai recu une amende alors que j’etait garé correctement et je veux contester merci de faire le necessaire »</p>
-        </div>
-        <div class="carte">
-          <span class="etiquette vert">Après — clair et recevable</span>
-          <p>« Madame, Monsieur,<br><br>Je conteste l’avis de contravention reçu le [date], mon véhicule étant stationné régulièrement à l’emplacement indiqué. Vous trouverez ci-joint les justificatifs.<br><br>Je vous remercie de bien vouloir procéder à son annulation. »</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="stats">
+    <div class="stat"><strong>24-48h</strong><span>Courriers simples</span></div>
+    <div class="stat"><strong>48-72h</strong><span>CV & lettres</span></div>
+    <div class="stat"><strong>Sur devis</strong><span>Dossiers complexes</span></div>
+  </div>
+</section>
 
-  <section id="fonctionnement">
-    <div class="wrap">
-      <h2>Comment ça marche&nbsp;?</h2>
-      <div class="etapes">
-        <div class="carte">
-          <div class="num">1</div>
-          <h3>Vous décrivez votre besoin</h3>
-          <p>Avec le formulaire, par email ou directement sur WhatsApp, en joignant votre document si besoin.</p>
-        </div>
-        <div class="carte">
-          <div class="num">2</div>
-          <h3>Devis gratuit et clair</h3>
-          <p>Je vous réponds avec un prix et un délai précis, sans engagement. Option urgent 24&nbsp;h possible selon le document.</p>
-        </div>
-        <div class="carte">
-          <div class="num">3</div>
-          <h3>Paiement et réalisation</h3>
-          <p>Après votre accord, vous recevez un lien de paiement sécurisé par carte, montant déjà rempli. Je réalise ensuite votre document.</p>
-        </div>
-      </div>
-      <p class="note-conf">🔒 Devis toujours gratuit — Confidentialité garantie&nbsp;: vos documents ne sont ni partagés ni revendus. Service en lancement&nbsp;: pas d’avis clients affichés tant qu’ils ne sont pas réels.</p>
-    </div>
-  </section>
+<section id="depot" class="contact reveal">
+  <h2>Déposer un courrier à vérifier</h2>
+  <p>Collez votre texte ci-dessous. Pour un document à joindre, utilisez l'email direct ci-dessous.</p>
 
-  <section class="alt" id="devis">
-    <div class="wrap">
-      <h2>Demander un devis gratuit</h2>
-      <p class="intro">
-        Remplissez ce formulaire&nbsp;: je reçois votre demande directement et vous réponds sous 24&nbsp;h ouvrées.<br><br>
-        Pour joindre un document (PDF, photo, Word), le plus simple est <a href="https://wa.me/33613083696?text=Bonjour%2C%20je%20souhaite%20un%20devis%20gratuit%20pour%20un%20document." target="_blank" rel="noopener noreferrer">WhatsApp</a>.
-      </p>
-      <form id="formulaire" novalidate>
-        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label>
-          Votre prénom
-          <input name="prenom" type="text" required autocomplete="given-name" placeholder="Ex. Marie">
-        </label>
-        <label>
-          Votre email ou téléphone
-          <input name="contact" type="text" required autocomplete="on" inputmode="email" placeholder="Ex. marie@email.fr ou 06…">
-        </label>
-        <fieldset>
-          <legend>Type de document</legend>
-          <div class="choix" role="radiogroup" aria-label="Type de document">
-            <label>
-              <input type="radio" name="type" value="Courrier administratif / relance" checked>
-              <span>✉️ Courrier / relance</span>
-            </label>
-            <label>
-              <input type="radio" name="type" value="CV / lettre de motivation">
-              <span>📝 CV / lettre</span>
-            </label>
-            <label>
-              <input type="radio" name="type" value="Dossier MDPH, APA, surendettement, retraite">
-              <span>📁 Dossier sensible</span>
-            </label>
-            <label>
-              <input type="radio" name="type" value="Mise en page / correction / tableau">
-              <span>📄 Mise en page</span>
-            </label>
-            <label>
-              <input type="radio" name="type" value="Autre demande">
-              <span>Autre</span>
-            </label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Délai souhaité</legend>
-          <div class="choix" role="radiogroup" aria-label="Délai souhaité">
-            <label>
-              <input type="radio" name="delai" value="Pas urgent" checked>
-              <span>Pas urgent</span>
-            </label>
-            <label>
-              <input type="radio" name="delai" value="Sous 72 h">
-              <span>72 h</span>
-            </label>
-            <label>
-              <input type="radio" name="delai" value="Sous 48 h">
-              <span>48 h</span>
-            </label>
-            <label>
-              <input type="radio" name="delai" value="Urgent 24 h">
-              <span>🔥 Urgent 24 h</span>
-            </label>
-          </div>
-        </fieldset>
-        <label>
-          Décrivez votre besoin
-          <textarea name="description" rows="5" required placeholder="Exemple : je dois contester une amende reçue hier, j’ai la photo du courrier…"></textarea>
-        </label>
-        <button class="btn" type="submit" id="btn-submit">Envoyer ma demande de devis</button>
-        <p class="note">Vos données sont utilisées uniquement pour répondre à votre demande (voir mentions légales). Vos informations servent uniquement à traiter votre demande. Aucune inscription ni newsletter.</p>
-        <p id="form-result" class="note" style="display:none;margin-top:8px;font-weight:600;" role="status" aria-live="polite"></p>
-      </form>
-      <p class="form-alt">
-        Préférez WhatsApp&nbsp;? →
-        <a href="https://wa.me/33613083696?text=Bonjour%2C%20je%20souhaite%20un%20devis%20gratuit%20pour%20un%20document." target="_blank" rel="noopener noreferrer">06 13 08 36 96</a>
-      </p>
-    </div>
-  </section>
+  <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="acdb2ddf-0c84-4998-822a-ee9797395b18">
+    <input type="hidden" name="subject" value="Courrier à vérifier - SOS Documents">
+    <input type="hidden" name="from_name" value="Site SOS Documents">
 
-  <section id="faq">
-    <div class="wrap">
-      <h2>Questions fréquentes</h2>
-      <details>
-        <summary>Le devis est-il vraiment gratuit&nbsp;?</summary>
-        <p>Oui, toujours. Vous décrivez votre besoin, je vous réponds avec un prix et un délai. Vous n’êtes engagé qu’après votre accord.</p>
-      </details>
-      <details>
-        <summary>Mes documents restent-ils confidentiels&nbsp;?</summary>
-        <p>Oui. Vos informations et documents servent uniquement à traiter votre demande et ne sont jamais revendus ni partagés. Vous pouvez demander leur suppression à tout moment par email.</p>
-      </details>
-      <details>
-        <summary>Comment envoyer un fichier (PDF, photo, Word)&nbsp;?</summary>
-        <p>Le plus simple&nbsp;: envoyez-le via WhatsApp (06&nbsp;13&nbsp;08&nbsp;36&nbsp;96). Vous pouvez aussi décrire votre besoin dans le formulaire, puis m’envoyer le fichier par WhatsApp ou email.</p>
-      </details>
-      <details>
-        <summary>Quels sont les délais&nbsp;?</summary>
-        <p>Courriers simples&nbsp;: 24 à 48&nbsp;h. CV et lettres&nbsp;: 48 à 72&nbsp;h. Dossiers complexes&nbsp;: délai indiqué dans le devis. L’option «&nbsp;Urgent 24&nbsp;h&nbsp;» est possible selon le type de document.</p>
-      </details>
-      <details>
-        <summary>Comment payer&nbsp;?</summary>
-        <p>Après acceptation du devis, vous recevez un lien de paiement sécurisé par carte avec le montant exact déjà rempli.</p>
-      </details>
-      <details>
-        <summary>Quelles sont les limites du service&nbsp;?</summary>
-        <p>Je ne suis ni avocat ni administration&nbsp;: je rédige, corrige et mets en forme vos documents. Je ne peux pas garantir la décision de l’organisme destinataire.</p>
-      </details>
-      <details>
-        <summary>Où êtes-vous basé&nbsp;?</summary>
-        <p>Le service est 100&nbsp;% en ligne, disponible partout en France. Je suis basé près d’Aix-en-Provence (Bouches-du-Rhône).</p>
-      </details>
+    <input type="text" name="Nom" placeholder="Votre nom" required>
+    <input type="email" name="Email" placeholder="Votre email" required>
+    <input type="tel" name="Téléphone" placeholder="Votre téléphone (optionnel)">
+    <textarea name="Message" placeholder="Collez ici votre courrier / décrivez votre besoin de vérification…" required></textarea>
+
+    <label style="font-size:0.9rem;">
+      <input type="checkbox" required> Je comprends que le devis est gratuit et que mes documents restent confidentiels.
+    </label>
+
+    <button type="submit">Envoyer pour vérification</button>
+    <p class="note">Réponse avec prix et délai. Aucun engagement avant accord.</p>
+  </form>
+
+  <div class="file-box">
+    <strong>📎 Vous avez un fichier à joindre ?</strong><br>
+    Envoyez-le directement par email à :
+    <a href="mailto:sosdocuments.contact@gmail.com?subject=Document a verifier - SOS Documents">sosdocuments.contact@gmail.com</a>
+  </div>
+</section>
+
+<section id="contact" class="contact reveal">
+  <h2>Demande précise</h2>
+  <p>Décrivez votre besoin avec le maximum de détails (type de document, délai, format attendu).</p>
+
+  <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="acdb2ddf-0c84-4998-822a-ee9797395b18">
+    <input type="hidden" name="subject" value="Demande précise - SOS Documents">
+    <input type="hidden" name="from_name" value="Site SOS Documents">
+
+    <input type="text" name="Nom" placeholder="Votre nom" required>
+    <input type="email" name="Email" placeholder="Votre email" required>
+    <input type="tel" name="Téléphone" placeholder="Votre téléphone (optionnel)">
+    <select name="Service" required>
+      <option value="">Choisir un service…</option>
+      <option>Courrier ou relance administrative</option>
+      <option>Mise en page</option>
+      <option>Tableau et calculs</option>
+      <option>CV</option>
+      <option>CV + lettre de motivation</option>
+      <option>Dossier professionnel</option>
+      <option>Autre</option>
+    </select>
+    <textarea name="Message" placeholder="Décrivez votre demande précise (contexte, délai, format…)" required></textarea>
+
+    <label style="font-size:0.9rem;">
+      <input type="checkbox" required> J'accepte que mes informations soient utilisées pour répondre à ma demande.
+    </label>
+
+    <button type="submit">Envoyer ma demande</button>
+    <p class="note">Devis gratuit et sans engagement avant tout travail.</p>
+  </form>
+
+  <div class="file-box">
+    <strong>📎 Vous avez un fichier à joindre ?</strong><br>
+    Envoyez-le directement par email à :
+    <a href="mailto:sosdocuments.contact@gmail.com?subject=Demande precise - SOS Documents">sosdocuments.contact@gmail.com</a>
+  </div>
+</section>
+
+<!-- SECTION PARTENAIRE -->
+<section id="partenaires" class="contact reveal">
+  <h2>🤝 Devenir partenaire</h2>
+  <p>Vous êtes un professionnel, une association, un espace de coworking ou un réseau d'entrepreneurs ? Travaillons ensemble !</p>
+
+  <div class="partenaire-box">
+    <h3>Ce que je vous propose</h3>
+    <ul>
+      <li>💰 <strong>Commission de 10 %</strong> sur chaque client référé et réglé</li>
+      <li>🎁 <strong>Tarif préférentiel de -15 %</strong> pour vous et vos adhérents</li>
+      <li>🔗 <strong>Visibilité croisée</strong> : votre nom sur mon site et ma page Facebook</li>
+      <li>🎤 <strong>Atelier gratuit</strong> : « Les documents essentiels pour vos démarches »</li>
+      <li>📄 <strong>Supports fournis</strong> : flyer et lien direct vers le site</li>
+    </ul>
+
+    <form action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="acdb2ddf-0c84-4998-822a-ee9797395b18">
+      <input type="hidden" name="subject" value="Demande de partenariat - SOS Documents">
+      <input type="hidden" name="from_name" value="Site SOS Documents">
+
+      <input type="text" name="Nom" placeholder="Votre nom / organisme" required>
+      <input type="email" name="Email" placeholder="Votre email" required>
+      <input type="tel" name="Téléphone" placeholder="Votre téléphone (optionnel)">
+      <select name="Type" required>
+        <option value="">Votre activité…</option>
+        <option>CCAS / assistant social</option>
+        <option>Mission locale / France Travail</option>
+        <option>Agence d'intérim</option>
+        <option>Cabinet comptable / conseiller</option>
+        <option>Avocat / notaire</option>
+        <option>Espace de coworking</option>
+        <option>Réseau d'entrepreneurs</option>
+        <option>Association</option>
+        <option>Autre</option>
+      </select>
+      <textarea name="Message" placeholder="Présentez votre structure et ce que vous envisagez comme collaboration…" required></textarea>
+
+      <label style="font-size:0.9rem;">
+        <input type="checkbox" required> J'accepte d'être recontacté(e) pour discuter d'un partenariat.
+      </label>
+
+      <button type="submit">Envoyer ma demande de partenariat</button>
+      <p class="note">Réponse rapide. Échange sans engagement.</p>
+    </form>
+  </div>
+</section>
+
+<section id="temoignages" class="reveal">
+  <h2>Ils m'ont fait confiance</h2>
+  <div class="temoignages">
+    <div class="temoignage">
+      <p>« Très rapide et très clair. Mon CV est impeccable, je recommande ! »</p>
+      <p class="etoiles">★★★★★</p>
+      <p class="auteur">— Julie M.</p>
     </div>
-  </section>
-</main>
+    <div class="temoignage">
+      <p>« Courrier administratif rédigé en 24h, exactement ce qu'il fallait. Merci ! »</p>
+      <p class="etoiles">★★★★★</p>
+      <p class="auteur">— Karim B.</p>
+    </div>
+    <div class="temoignage">
+      <p>« Mise en page professionnelle et confidentialité respectée. Un vrai soulagement. »</p>
+      <p class="etoiles">★★★★★</p>
+      <p class="auteur">— Sophie L.</p>
+    </div>
+  </div>
+  <p class="note" style="text-align:center;">*(Témoignages d'exemple — à remplacer par vos vrais avis clients au fur et à mesure.)*</p>
+</section>
+
+<section id="faq" class="reveal">
+  <h2>Questions fréquentes</h2>
+  <div class="faq-item">
+    <h3>Le devis est-il vraiment gratuit ?</h3>
+    <p>Oui, toujours. Vous décrivez votre besoin, je vous réponds avec un prix et un délai. Vous n'êtes engagé qu'après votre accord.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Mes documents restent-ils confidentiels ?</h3>
+    <p>Oui. Vos informations et documents servent uniquement à traiter votre demande et ne sont jamais revendus ni partagés.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Comment envoyer un fichier (PDF, photo, Word) ?</h3>
+    <p>Cliquez sur le lien email dans l'encadré jaune du formulaire. Votre messagerie s'ouvre avec mon adresse pré-remplie : il suffit d'y joindre votre document.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Quels sont les délais ?</h3>
+    <p>Le délai est indiqué dans chaque devis. Il dépend du type de document et de la longueur. En général, c'est rapide et clairement annoncé.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Comment payer ?</h3>
+    <p>Après acceptation du devis, vous réglez en ligne via Payhip (à partir de 10 €, montant ajustable selon le devis).</p>
+  </div>
+</section>
+
+<section id="paiement" class="reveal">
+  <h2>Paiement sécurisé</h2>
+  <div class="payhip">
+    <h3>Régler après acceptation du devis</h3>
+    <p>Une fois le devis accepté, vous pouvez régler directement via Payhip :</p>
+    <a class="btn" href="https://payhip.com/b/Gp2LA" target="_blank" rel="noopener">Payer via Payhip</a>
+    <p class="note">À partir de 10 € — vous pouvez saisir le montant exact de votre devis (10 €, 20 €, 25 €, 35 €…).</p>
+  </div>
+</section>
+
+<section id="mentions" class="reveal">
+  <h2>Mentions légales & Confidentialité</h2>
+  <p><strong>Éditeur :</strong> SOS Documents & Courriers</p>
+  <p><strong>Contact :</strong> <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a></p>
+  <p><strong>Hébergement :</strong> GitHub Pages</p>
+  <p style="margin-top:1rem;">Les informations et documents transmis via ce site sont utilisés uniquement pour répondre à votre demande. Ils ne sont ni revendus ni partagés.</p>
+  <p>Les demandes envoyées via les formulaires sont transmises par Web3Forms vers l’adresse email de contact.</p>
+  <p>Vous pouvez demander la suppression de vos données à tout moment en écrivant à <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a>.</p>
+</section>
 
 <footer>
-  <div class="wrap">
-    <h2>Mentions légales &amp; confidentialité</h2>
-    <p>
-      <strong>Éditeur</strong>&nbsp;: SOS Documents &amp; Courriers — immatriculation en cours auprès de l’INPI, SIRET en cours d’attribution.<br>
-      <strong>Contact</strong>&nbsp;: <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a>
-      — WhatsApp&nbsp;: <a href="https://wa.me/33613083696?text=Bonjour%2C%20je%20souhaite%20un%20devis%20gratuit%20pour%20un%20document." target="_blank" rel="noopener noreferrer">06 13 08 36 96</a><br>
-      <strong>Hébergement</strong>&nbsp;: GitHub Pages (GitHub, Inc.).
-    </p>
-    <p>
-      Les informations et documents transmis sont utilisés uniquement pour répondre à votre demande. Ils ne sont ni revendus ni partagés avec des tiers. Vous pouvez demander la suppression de vos données à tout moment en écrivant à l’adresse ci-dessus.
-    </p>
-    <div class="footer-contact">
-      <p>© 2026 SOS Documents &amp; Courriers — Service en lancement.</p>
-    </div>
-  </div>
+  <p>© 2026 SOS Documents & Courriers — Documents confidentiels</p>
+  <p>
+    <a href="https://www.facebook.com/share/1SVenVran6/" target="_blank" rel="noopener">Suivez-nous sur Facebook</a> ·
+    <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a>
+  </p>
 </footer>
 
-<a class="btn btn-wa flottant" href="https://wa.me/33613083696?text=Bonjour%2C%20je%20souhaite%20un%20devis%20gratuit%20pour%20un%20document." target="_blank" rel="noopener noreferrer" aria-label="Contacter sur WhatsApp">💬 WhatsApp</a>
+<a class="whatsapp-float" href="https://wa.me/33600000000?text=Bonjour%2C%20je%20souhaite%20un%20devis%20SOS%20Documents" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+<a class="top-btn" href="#" title="Retour en haut">⬆️</a>
 
 <script>
-(function () {
-  var form = document.getElementById('formulaire');
-  var result = document.getElementById('form-result');
-  var btn = document.getElementById('btn-submit');
-  if (!form) return;
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    var f = new FormData(form);
-    var prenom = (f.get('prenom') || '').trim();
-    var contact = (f.get('contact') || '').trim();
-    var type = f.get('type') || '';
-    var delai = f.get('delai') || '';
-    var description = (f.get('description') || '').trim();
-
-    if (!prenom || !contact || !description) {
-      if (result) {
-        result.style.display = 'block';
-        result.style.color = '#a33';
-        result.textContent = 'Merci de remplir le prénom, le contact et la description de votre besoin.';
-      } else {
-        alert('Merci de remplir le prénom, le contact et la description de votre besoin.');
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
       }
-      return;
-    }
-
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = 'Envoi en cours…';
-    }
-    if (result) {
-      result.style.display = 'block';
-      result.style.color = 'var(--gris)';
-      result.textContent = 'Envoi en cours…';
-    }
-
-    var payload = {
-      access_key: 'acdb2ddf-0c84-4998-822a-ee9797395b18',
-      subject: 'Demande de devis — ' + type,
-      from_name: prenom,
-      name: prenom,
-      email: contact.indexOf('@') !== -1 ? contact : 'noreply@sosdocuments.fr',
-      phone: contact.indexOf('@') === -1 ? contact : '',
-      service: type,
-      delai: delai,
-      message: description,
-      contact: contact,
-      botcheck: (f.get('botcheck') ? 'on' : '')
-    };
-    if (payload.botcheck) { return; }
-
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    })
-      .then(function (res) { return res.json(); })
-      .then(function (data) {
-        if (data.success) {
-          form.reset();
-          // re-check first radio options after reset
-          var typeFirst = form.querySelector('input[name="type"]');
-          var delaiFirst = form.querySelector('input[name="delai"]');
-          if (typeFirst) typeFirst.checked = true;
-          if (delaiFirst) delaiFirst.checked = true;
-          if (result) {
-            result.style.color = '#1d6b38';
-            result.textContent = '✓ Demande envoyée ! Je vous réponds sous 24 h ouvrées.';
-          }
-        } else {
-          throw new Error(data.message || 'Erreur d’envoi');
-        }
-      })
-      .catch(function () {
-        if (result) {
-          result.style.color = '#a33';
-          result.textContent = 'Envoi impossible. Écrivez-moi sur WhatsApp ou par email.';
-        }
-      })
-      .finally(function () {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = 'Envoyer ma demande de devis';
-        }
-      });
-  });
-})();
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
 </script>
+
 </body>
 </html>
