@@ -47,12 +47,12 @@
       body { background: #0f172a; color: #e2e8f0; }
       section { background: transparent; }
       .carte, .confiance, .step, .faq-item, .payhip, .file-box, .partenaire-box, .pack,
-      .realisation, .article, .cgv-box {
+      .realisation, .article, .cgv-box, .avis-box {
         background: #1e293b !important;
         color: #e2e8f0;
       }
       .carte h3, .step h3, .faq-item h3, .payhip h3, .file-box strong,
-      .partenaire-box h3, .pack h3, .realisation h3, .article h3, .cgv-box h3 {
+      .partenaire-box h3, .pack h3, .realisation h3, .article h3, .cgv-box h3, .avis-box h2 {
         color: #f5c542 !important;
       }
       .contact input, .contact textarea, .contact select {
@@ -387,6 +387,18 @@
     }
     .temoignage .etoiles { color: var(--jaune); font-style: normal; }
 
+    /* SECTION AVIS */
+    .avis-box {
+      background: #fff8e1;
+      border: 2px dashed var(--jaune);
+      border-radius: 14px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .avis-box h2 { color: var(--bleu); margin-bottom: 0.8rem; }
+    .avis-box p { margin-bottom: 1rem; }
+
     .partenaire-box {
       background: var(--gris);
       border-radius: 12px;
@@ -546,6 +558,7 @@
     <a href="#contact">Contact</a>
     <a href="#partenaires">Partenariat</a>
     <a href="#blog">Conseils</a>
+    <a href="#avis">Avis</a>
     <a href="#faq">FAQ</a>
     <a href="#paiement">Paiement</a>
     <a href="#cgv">CGV</a>
@@ -855,6 +868,19 @@ Conformément aux conditions générales, je vous notifie la résiliation de mon
   <p class="note" style="text-align:center;">*(Témoignages d'exemple — à remplacer par vos vrais avis clients au fur et à mesure.)*</p>
 </section>
 
+<!-- SECTION AVIS GOOGLE -->
+<section id="avis" class="reveal">
+  <h2>Votre avis compte !</h2>
+  <div class="avis-box">
+    <h2>⭐ Laissez votre avis sur Google</h2>
+    <p>Vous avez utilisé mes services ? Votre avis m'aide à progresser et à rassurer les prochains clients.</p>
+    <a class="btn" href="https://g.page/r/CZSNFMYbOxkBEBI/review" target="_blank" rel="noopener">
+      ⭐ Laisser un avis sur Google
+    </a>
+    <p class="note">Merci pour votre confiance 🙏</p>
+  </div>
+</section>
+
 <section id="faq" class="reveal">
   <h2>Questions fréquentes</h2>
   <div class="faq-item">
@@ -909,6 +935,7 @@ Conformément aux conditions générales, je vous notifie la résiliation de mon
   <p>© 2026 SOS Documents & Courriers — Documents confidentiels</p>
   <p>
     <a href="https://www.facebook.com/share/1SVenVran6/" target="_blank" rel="noopener">Suivez-nous sur Facebook</a> ·
+    <a href="https://g.page/r/CZSNFMYbOxkBEBI/review" target="_blank" rel="noopener">Laisser un avis Google</a> ·
     <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a>
   </p>
 </footer>
