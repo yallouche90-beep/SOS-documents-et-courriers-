@@ -8,7 +8,7 @@
   <style>
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: #1a3a5c;
+      background: linear-gradient(135deg, #1a3a5c, #2c5f8a);
       color: #fff;
       display: flex;
       align-items: center;
@@ -19,30 +19,40 @@
       padding: 2rem;
     }
     .box {
-      background: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.1);
       padding: 2.5rem 1.8rem;
       border-radius: 16px;
       max-width: 500px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
     }
+    .box img { max-width: 120px; border-radius: 12px; margin-bottom: 1rem; }
     h1 { color: #f5c542; margin-bottom: 1rem; }
-    a {
+    .btn {
       display: inline-block;
-      margin-top: 1.5rem;
+      margin-top: 1.2rem;
       background: #f5c542;
       color: #1a3a5c;
       padding: 0.8rem 1.5rem;
       border-radius: 8px;
       text-decoration: none;
       font-weight: bold;
+      margin-right: 0.5rem;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #f5c542;
     }
   </style>
 </head>
 <body>
   <div class="box">
+    <img src="logo.png" alt="SOS Documents & Courriers">
     <h1>Merci !</h1>
     <p>Votre demande a bien été envoyée. Je vous réponds rapidement avec un prix et un délai clairs.</p>
     <p>Vos documents restent confidentiels.</p>
-    <a href="index.html">Retour au site</a>
+    <a class="btn" href="index.html">Retour au site</a>
+    <a class="btn btn-secondary" href="https://wa.me/33613083696" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </body>
 </html>
