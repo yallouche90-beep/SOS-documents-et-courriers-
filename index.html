@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOS Documents & Courriers</title>
   <meta name="description" content="Rédaction, correction, mise en page, CV, courriers administratifs. Devis gratuit et confidentiel.">
+
+  <!-- OPEN GRAPH (aperçu Facebook / WhatsApp) -->
+  <meta property="og:title" content="SOS Documents & Courriers">
+  <meta property="og:description" content="Rédaction, correction et mise en page de documents. CV, courriers, dossiers. Devis gratuit et confidentiel.">
+  <meta property="og:image" content="https://yallouche90-beep.github.io/SOS-documents-et-courriers-/logo.png">
+  <meta property="og:url" content="https://yallouche90-beep.github.io/SOS-documents-et-courriers-/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="logo.png" type="image/png">
   <style>
     :root {
@@ -28,11 +37,11 @@
     @media (prefers-color-scheme: dark) {
       body { background: #0f172a; color: #e2e8f0; }
       section { background: transparent; }
-      .carte, .confiance, .step, .faq-item, .payhip, .file-box, .partenaire-box {
+      .carte, .confiance, .step, .faq-item, .payhip, .file-box, .partenaire-box, .pack {
         background: #1e293b !important;
         color: #e2e8f0;
       }
-      .carte h3, .step h3, .faq-item h3, .payhip h3, .file-box strong, .partenaire-box h3 { color: #f5c542 !important; }
+      .carte h3, .step h3, .faq-item h3, .payhip h3, .file-box strong, .partenaire-box h3, .pack h3 { color: #f5c542 !important; }
       .contact input, .contact textarea, .contact select {
         background: #1e293b;
         color: #e2e8f0;
@@ -195,6 +204,27 @@
     .carte .prix { font-weight: bold; color: var(--bleu-clair); }
     .carte p { font-size: 0.95rem; }
 
+    /* OFFRES PACK */
+    .packs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .pack {
+      background: var(--gris);
+      border-radius: 14px;
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      border: 2px solid var(--jaune);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pack:hover { transform: translateY(-5px); box-shadow: 0 8px 22px rgba(0,0,0,0.12); }
+    .pack h3 { color: var(--bleu); font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .pack .prix { font-size: 1.5rem; font-weight: bold; color: var(--bleu-clair); margin-bottom: 0.5rem; }
+    .pack .ancien { text-decoration: line-through; color: #888; font-size: 0.9rem; margin-left: 0.4rem; }
+    .pack p { font-size: 0.92rem; }
+
     .confiance {
       background: var(--gris);
       text-align: center;
@@ -331,6 +361,21 @@
     }
     .file-box strong { color: var(--bleu); }
 
+    /* BOUTON COPIER EMAIL */
+    .copy-email-btn {
+      display: inline-block;
+      margin-top: 0.6rem;
+      background: var(--bleu);
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .copy-email-btn:hover { background: var(--bleu-clair); }
+
     footer {
       background: var(--bleu);
       color: #fff;
@@ -432,6 +477,7 @@
   <nav>
     <a href="#etapes">Comment ça marche</a>
     <a href="#services">Services</a>
+    <a href="#packs">Packs</a>
     <a href="#depot">Dépôt courrier</a>
     <a href="#contact">Contact</a>
     <a href="#partenaires">Partenariat</a>
@@ -515,6 +561,29 @@
   </div>
 </section>
 
+<!-- OFFRES PACK -->
+<section id="packs" class="reveal">
+  <h2>Offres Pack</h2>
+  <p style="text-align:center;">Économisez en regroupant vos besoins dans un pack.</p>
+  <div class="packs">
+    <div class="pack">
+      <h3>🎯 Pack Candidature</h3>
+      <p class="prix">35 € <span class="ancien">40 €</span></p>
+      <p>CV + lettre de motivation rédigés et mis en page.</p>
+    </div>
+    <div class="pack">
+      <h3>📑 Pack Administratif</h3>
+      <p class="prix">50 €</p>
+      <p>3 courriers ou relances administratives au choix.</p>
+    </div>
+    <div class="pack">
+      <h3>📁 Pack Dossier</h3>
+      <p class="prix">Sur devis</p>
+      <p>MDPH, APA, retraite, surendettement : accompagnement complet.</p>
+    </div>
+  </div>
+</section>
+
 <section id="depot" class="contact reveal">
   <h2>Déposer un courrier à vérifier</h2>
   <p>Collez votre texte ci-dessous. Pour un document à joindre, utilisez l'email direct ci-dessous.</p>
@@ -566,6 +635,8 @@
       <option>CV</option>
       <option>CV + lettre de motivation</option>
       <option>Dossier professionnel</option>
+      <option>Pack Candidature (35 €)</option>
+      <option>Pack Administratif (50 €)</option>
       <option>Autre</option>
     </select>
     <textarea name="Message" placeholder="Décrivez votre demande précise (contexte, délai, format…)" required></textarea>
@@ -583,6 +654,8 @@
     Envoyez-le directement par email à :
     <a href="mailto:sosdocuments.contact@gmail.com?subject=Demande precise - SOS Documents">sosdocuments.contact@gmail.com</a>
   </div>
+
+  <button class="copy-email-btn" onclick="navigator.clipboard.writeText('sosdocuments.contact@gmail.com'); this.textContent='✅ Email copié !'; setTimeout(()=>{this.textContent='📋 Copier mon email';}, 2000);">📋 Copier mon email</button>
 </section>
 
 <section id="partenaires" class="contact reveal">
