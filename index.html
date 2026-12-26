@@ -1,12 +1,21 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J55QCZ75S3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-J55QCZ75S3');
+  </script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SOS Documents & Courriers</title>
   <meta name="description" content="Rédaction, correction, mise en page, CV, courriers administratifs. Devis gratuit et confidentiel.">
 
-  <!-- OPEN GRAPH (aperçu Facebook / WhatsApp) -->
+  <!-- OPEN GRAPH -->
   <meta property="og:title" content="SOS Documents & Courriers">
   <meta property="og:description" content="Rédaction, correction et mise en page de documents. CV, courriers, dossiers. Devis gratuit et confidentiel.">
   <meta property="og:image" content="https://yallouche90-beep.github.io/SOS-documents-et-courriers-/logo.png">
@@ -37,11 +46,15 @@
     @media (prefers-color-scheme: dark) {
       body { background: #0f172a; color: #e2e8f0; }
       section { background: transparent; }
-      .carte, .confiance, .step, .faq-item, .payhip, .file-box, .partenaire-box, .pack {
+      .carte, .confiance, .step, .faq-item, .payhip, .file-box, .partenaire-box, .pack,
+      .realisation, .article, .cgv-box {
         background: #1e293b !important;
         color: #e2e8f0;
       }
-      .carte h3, .step h3, .faq-item h3, .payhip h3, .file-box strong, .partenaire-box h3, .pack h3 { color: #f5c542 !important; }
+      .carte h3, .step h3, .faq-item h3, .payhip h3, .file-box strong,
+      .partenaire-box h3, .pack h3, .realisation h3, .article h3, .cgv-box h3 {
+        color: #f5c542 !important;
+      }
       .contact input, .contact textarea, .contact select {
         background: #1e293b;
         color: #e2e8f0;
@@ -50,6 +63,8 @@
       .note { color: #94a3b8; }
       footer { background: #0b1a2e; }
       header { background: #0b1a2e; }
+      .avant { background: #334155; color: #cbd5e1; }
+      .apres { background: #1e3a2f; color: #bbf7d0; }
     }
 
     .marquee-bar {
@@ -67,10 +82,7 @@
       padding-left: 100%;
       animation: defilement 45s linear infinite;
     }
-    .marquee-content span {
-      display: inline-block;
-      margin-right: 2.5rem;
-    }
+    .marquee-content span { display: inline-block; margin-right: 2.5rem; }
     @keyframes defilement {
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
@@ -131,6 +143,18 @@
     }
     .hero h2 { font-size: 1.85rem; margin-bottom: 1rem; color: #fff; }
     .hero p { max-width: 640px; margin: 0 auto 1.8rem; opacity: 0.95; color: #fff; }
+
+    .visitor-counter {
+      display: inline-block;
+      margin-top: 0.8rem;
+      background: rgba(255,255,255,0.12);
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #fff;
+    }
+    .visitor-counter strong { color: var(--jaune); }
+
     .btn {
       display: inline-block;
       background: var(--jaune);
@@ -152,9 +176,7 @@
 
     section { padding: 3rem 1.5rem; max-width: 950px; margin: 0 auto; }
     section h2 { color: var(--bleu); margin-bottom: 1.5rem; font-size: 1.6rem; text-align: center; }
-    @media (prefers-color-scheme: dark) {
-      section h2 { color: var(--jaune); }
-    }
+    @media (prefers-color-scheme: dark) { section h2 { color: var(--jaune); } }
 
     .steps {
       display: grid;
@@ -172,17 +194,13 @@
     }
     .step:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
     .step-num {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       margin: 0 auto 0.8rem;
       background: var(--bleu);
       color: var(--jaune);
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: bold; font-size: 1.1rem;
     }
     .step h3 { color: var(--bleu); font-size: 1.05rem; margin-bottom: 0.4rem; }
     .step p { font-size: 0.92rem; }
@@ -204,7 +222,6 @@
     .carte .prix { font-weight: bold; color: var(--bleu-clair); }
     .carte p { font-size: 0.95rem; }
 
-    /* OFFRES PACK */
     .packs {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -293,6 +310,61 @@
     .faq-item h3 { color: var(--bleu); font-size: 1rem; margin-bottom: 0.3rem; }
     .faq-item p { font-size: 0.93rem; }
 
+    .realisations {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .realisation {
+      background: var(--gris);
+      border-radius: 12px;
+      padding: 1.2rem;
+      border-left: 4px solid var(--jaune);
+    }
+    .realisation h3 { color: var(--bleu); font-size: 1rem; margin-bottom: 0.8rem; }
+    .avant-apres {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+    .avant, .apres {
+      padding: 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      min-height: 120px;
+      white-space: pre-line;
+    }
+    .avant {
+      background: #e5e7eb;
+      color: #4b5563;
+      border: 1px dashed #9ca3af;
+    }
+    .apres {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #34d399;
+    }
+    .avant strong, .apres strong { display: block; margin-bottom: 0.3rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .legende { font-size: 0.8rem; color: #666; margin-top: 0.6rem; text-align: center; }
+
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .article {
+      background: var(--gris);
+      border-radius: 12px;
+      padding: 1.3rem;
+      border-left: 4px solid var(--bleu-clair);
+    }
+    .article h3 { color: var(--bleu); font-size: 1rem; margin-bottom: 0.5rem; }
+    .article p { font-size: 0.9rem; }
+    .article .date { font-size: 0.75rem; color: #888; margin-bottom: 0.4rem; display: block; }
+
     .temoignages {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -322,23 +394,9 @@
       border: 2px solid var(--jaune);
       margin-top: 1.5rem;
     }
-    .partenaire-box h3 {
-      color: var(--bleu);
-      text-align: center;
-      margin-bottom: 1rem;
-      font-size: 1.3rem;
-    }
-    .partenaire-box ul {
-      list-style: none;
-      padding: 0;
-      margin: 0 auto 1.5rem;
-      max-width: 600px;
-    }
-    .partenaire-box li {
-      padding: 0.5rem 0;
-      font-size: 0.95rem;
-      border-bottom: 1px solid rgba(0,0,0,0.06);
-    }
+    .partenaire-box h3 { color: var(--bleu); text-align: center; margin-bottom: 1rem; font-size: 1.3rem; }
+    .partenaire-box ul { list-style: none; padding: 0; margin: 0 auto 1.5rem; max-width: 600px; }
+    .partenaire-box li { padding: 0.5rem 0; font-size: 0.95rem; border-bottom: 1px solid rgba(0,0,0,0.06); }
     .partenaire-box li:last-child { border-bottom: none; }
 
     .payhip {
@@ -361,7 +419,18 @@
     }
     .file-box strong { color: var(--bleu); }
 
-    /* BOUTON COPIER EMAIL */
+    .cgv-box {
+      background: var(--gris);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: left;
+      margin-top: 1rem;
+    }
+    .cgv-box h3 { color: var(--bleu); font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+    .cgv-box h3:first-child { margin-top: 0; }
+    .cgv-box p, .cgv-box li { font-size: 0.9rem; margin-bottom: 0.4rem; }
+    .cgv-box ul { padding-left: 1.2rem; }
+
     .copy-email-btn {
       display: inline-block;
       margin-top: 0.6rem;
@@ -392,12 +461,9 @@
       left: 20px;
       background: #25D366;
       color: #fff;
-      width: 52px;
-      height: 52px;
+      width: 52px; height: 52px;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-size: 1.5rem;
       text-decoration: none;
       box-shadow: 0 4px 12px rgba(0,0,0,0.3);
@@ -412,12 +478,9 @@
       right: 20px;
       background: var(--jaune);
       color: var(--bleu);
-      width: 46px;
-      height: 46px;
+      width: 46px; height: 46px;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-size: 1.2rem;
       text-decoration: none;
       box-shadow: 0 4px 12px rgba(0,0,0,0.3);
@@ -478,13 +541,14 @@
     <a href="#etapes">Comment ça marche</a>
     <a href="#services">Services</a>
     <a href="#packs">Packs</a>
+    <a href="#realisations">Réalisations</a>
     <a href="#depot">Dépôt courrier</a>
     <a href="#contact">Contact</a>
     <a href="#partenaires">Partenariat</a>
-    <a href="#temoignages">Avis</a>
+    <a href="#blog">Conseils</a>
     <a href="#faq">FAQ</a>
     <a href="#paiement">Paiement</a>
-    <a href="#mentions">Mentions</a>
+    <a href="#cgv">CGV</a>
   </nav>
 </header>
 
@@ -492,6 +556,7 @@
   <img src="logo.png" alt="Logo SOS Documents & Courriers" class="hero-logo">
   <h2>Vos documents, rédigés, corrigés et mis en page</h2>
   <p>Courriers administratifs, relances, CV, lettres de motivation, tableaux et dossiers professionnels. Devis gratuit, réponse claire et confidentielle.</p>
+  <div class="visitor-counter">👀 <strong id="visiteurs">1</strong> visiteurs sur cette page</div><br>
   <a class="btn" href="#contact">Demander un devis gratuit</a>
   <a class="btn btn-secondary" href="#depot">Déposer un courrier à vérifier</a>
 </section>
@@ -561,7 +626,6 @@
   </div>
 </section>
 
-<!-- OFFRES PACK -->
 <section id="packs" class="reveal">
   <h2>Offres Pack</h2>
   <p style="text-align:center;">Économisez en regroupant vos besoins dans un pack.</p>
@@ -582,6 +646,49 @@
       <p>MDPH, APA, retraite, surendettement : accompagnement complet.</p>
     </div>
   </div>
+</section>
+
+<section id="realisations" class="reveal">
+  <h2>Exemples de réalisations</h2>
+  <p style="text-align:center;">Avant / après : voici concrètement ce que je peux faire pour vous.</p>
+  <div class="realisations">
+    <div class="realisation">
+      <h3>📝 CV</h3>
+      <div class="avant-apres">
+        <div class="avant"><strong>Avant</strong>cv
+je cherche un travail
+j'ai fait plein de trucs
+disponible tout de suite</div>
+        <div class="apres"><strong>Après</strong>Yves L.
+ASSISTANT ADMINISTRATIF
+• 8 ans d'expérience
+• Maîtrise Pack Office
+• Disponible immédiatement</div>
+      </div>
+      <p class="legende">CV restructuré et mis en page</p>
+    </div>
+
+    <div class="realisation">
+      <h3>✉️ Courrier administratif</h3>
+      <div class="avant-apres">
+        <div class="avant"><strong>Avant</strong>bonjour je veux annuler mon abonnement merci</div>
+        <div class="apres"><strong>Après</strong>Objet : Demande de résiliation
+Madame, Monsieur,
+Conformément aux conditions générales, je vous notifie la résiliation de mon contrat n° XXX, effective sous 30 jours.</div>
+      </div>
+      <p class="legende">Courrier formel et structuré</p>
+    </div>
+
+    <div class="realisation">
+      <h3>📄 Mise en page</h3>
+      <div class="avant-apres">
+        <div class="avant"><strong>Avant</strong>texte brut, polices mélangées, pas de marges, paragraphes collés</div>
+        <div class="apres"><strong>Après</strong>titres hiérarchisés, marges harmonisées, police unique, interlignes réguliers, pagination</div>
+      </div>
+      <p class="legende">Document propre et professionnel</p>
+    </div>
+  </div>
+  <p class="note" style="text-align:center;">*(Exemples stylisés — vous pourrez ajouter vos vraies captures plus tard.)*</p>
 </section>
 
 <section id="depot" class="contact reveal">
@@ -705,6 +812,27 @@
   </div>
 </section>
 
+<section id="blog" class="reveal">
+  <h2>Conseils & Blog</h2>
+  <div class="articles">
+    <div class="article">
+      <span class="date">Conseil</span>
+      <h3>Comment rédiger une lettre de motivation efficace ?</h3>
+      <p>Une bonne lettre tient en 3 paragraphes : vous, moi, nous. Restez concret, évitez les formules vagues et terminez par une proposition claire de rendez-vous.</p>
+    </div>
+    <div class="article">
+      <span class="date">Démarches</span>
+      <h3>Les documents indispensables pour un dossier MDPH</h3>
+      <p>Certificat médical, justificatif d'identité, justificatif de domicile, formulaires Cerfa et pièces complémentaires. Un dossier complet évite les retards.</p>
+    </div>
+    <div class="article">
+      <span class="date">Astuce</span>
+      <h3>Comment contester une amende simplement</h3>
+      <p>Rédigez un courrier clair : vos coordonnées, la référence de l'avis, les faits, vos arguments et votre demande. Joignez les pièces justificatives et envoyez en recommandé.</p>
+    </div>
+  </div>
+</section>
+
 <section id="temoignages" class="reveal">
   <h2>Ils m'ont fait confiance</h2>
   <div class="temoignages">
@@ -761,14 +889,20 @@
   </div>
 </section>
 
-<section id="mentions" class="reveal">
-  <h2>Mentions légales & Confidentialité</h2>
-  <p><strong>Éditeur :</strong> SOS Documents & Courriers</p>
-  <p><strong>Contact :</strong> <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a></p>
-  <p><strong>Hébergement :</strong> GitHub Pages</p>
-  <p style="margin-top:1rem;">Les informations et documents transmis via ce site sont utilisés uniquement pour répondre à votre demande. Ils ne sont ni revendus ni partagés.</p>
-  <p>Les demandes envoyées via les formulaires sont transmises par Web3Forms vers l’adresse email de contact.</p>
-  <p>Vous pouvez demander la suppression de vos données à tout moment en écrivant à <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a>.</p>
+<section id="cgv" class="reveal">
+  <h2>Conditions générales & Confidentialité</h2>
+  <div class="cgv-box">
+    <h3>Prestations</h3>
+    <p>SOS Documents & Courriers propose des services de rédaction, correction, mise en page et accompagnement documentaire. Chaque demande fait l'objet d'un devis gratuit avant toute réalisation.</p>
+    <h3>Devis et délais</h3>
+    <p>Le devis est gratuit et sans engagement. Les délais sont annoncés dans le devis et peuvent varier selon la complexité du document.</p>
+    <h3>Paiement</h3>
+    <p>Le règlement s'effectue en ligne via Payhip après acceptation du devis. Le montant est ajustable selon le devis validé.</p>
+    <h3>Confidentialité</h3>
+    <p>Les informations et documents transmis sont utilisés uniquement pour répondre à votre demande. Ils ne sont ni revendus ni partagés.</p>
+    <h3>Données personnelles</h3>
+    <p>Les demandes envoyées via les formulaires sont transmises par Web3Forms vers l'adresse email de contact. Vous pouvez demander la suppression de vos données à tout moment en écrivant à <a href="mailto:sosdocuments.contact@gmail.com">sosdocuments.contact@gmail.com</a>.</p>
+  </div>
 </section>
 
 <footer>
@@ -783,6 +917,7 @@
 <a class="top-btn" href="#" title="Retour en haut">⬆️</a>
 
 <script>
+  // Animation au défilement
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -792,6 +927,18 @@
     });
   }, { threshold: 0.1 });
   reveals.forEach(el => observer.observe(el));
+
+  // Compteur de visites (local)
+  (function() {
+    let count = localStorage.getItem('visites_sos_documents');
+    if (!count) {
+      count = 1;
+    } else {
+      count = parseInt(count, 10) + 1;
+    }
+    localStorage.setItem('visites_sos_documents', count);
+    document.getElementById('visiteurs').textContent = count;
+  })();
 </script>
 
 </body>
