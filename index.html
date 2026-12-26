@@ -285,7 +285,6 @@
     }
     .temoignage .etoiles { color: var(--jaune); font-style: normal; }
 
-    /* PARTENAIRE */
     .partenaire-box {
       background: var(--gris);
       border-radius: 12px;
@@ -435,7 +434,7 @@
     <a href="#services">Services</a>
     <a href="#depot">Dépôt courrier</a>
     <a href="#contact">Contact</a>
-    <a href="#partenaires">Partenaires</a>
+    <a href="#partenaires">Partenariat</a>
     <a href="#temoignages">Avis</a>
     <a href="#faq">FAQ</a>
     <a href="#paiement">Paiement</a>
@@ -584,7 +583,6 @@
   </div>
 </section>
 
-<!-- SECTION PARTENAIRE -->
 <section id="partenaires" class="contact reveal">
   <h2>🤝 Devenir partenaire</h2>
   <p>Vous êtes un professionnel, une association, un espace de coworking ou un réseau d'entrepreneurs ? Travaillons ensemble !</p>
@@ -711,14 +709,4 @@
 <script>
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
-</script>
-
-</body>
-</html>
+    entries.forEach(entry
