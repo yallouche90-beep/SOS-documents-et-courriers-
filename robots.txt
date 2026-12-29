@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://yallouche90-beep.github.io/SOS-documents-et-courriers-/sitemap.xml
